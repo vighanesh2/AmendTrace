@@ -1,0 +1,778 @@
+{
+  "cases": [
+    {
+      "document": "blackrock-7",
+      "instruction": "(a) Section 1.1 of the Credit Agreement is hereby amended by deleting the definitions of “Company Sublimit,” “Designated Borrower Sublimit,” “Japanese Yen Commitment” and “Maturity Date” in their entirety and replacing them with the following, respectively:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "1.1/def:company-sublimit",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Company Sublimit” means $3,200,000,000, or such other amount as the Company has notified the Administrative Agent of by delivery to the Administrative Agent of a Company Sublimit Notice; provided that, in the event there is a Defaulting Lender, the Company Sublimit shall be reduced by such Defaulting Lender’s Commitment Percentage for so long as such Lender is a Defaulting Lender. For the avoidance of doubt, upon any such Defaulting Lender being deemed cured in accordance with Section 4.16(h), by replacement of such Defaulting Lender pursuant to Section 4.14(b) or otherwise, the reduction of the Company Sublimit shall be of no further effect."
+        },
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "1.1/def:designated-borrower-sublimit",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Designated Borrower Sublimit” means (a) with respect to BlackRock Group Limited, $1,500,000,000 and (b) with respect to any additional Designated Borrower, the amount reasonably determined by the Administrative Agent in consultation with the Company at the time such Subsidiary is added as a Designated Borrower pursuant to Section 2.9; provided that, in the event there is a Defaulting Lender, the Designated Borrower Sublimit shall be reduced by such Defaulting Lender’s Commitment Percentage for so long as such Lender is a Defaulting Lender. For the avoidance of doubt, upon any such Defaulting Lender being deemed cured in accordance with Section 4.16(h), by replacement of such Defaulting Lender pursuant to Section 4.14(b) or otherwise, the reduction of the Designated Borrower Sublimit shall be of no further effect."
+        },
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "1.1/def:japanese-yen-commitment",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Japanese Yen Commitment” means the lesser of (a) Forty Five Million Dollars ($45,000,000) and (b) the Aggregate Revolving Commitments."
+        },
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "1.1/def:maturity-date",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Maturity Date” means the earliest to occur of (a) March 31, 2023 (as such date may be extended with respect to consenting Lenders pursuant to Section 2.10), (b) the date of termination by the Company pursuant to Section 2.6, or (c) the date of termination pursuant to Section 11.2(a)."
+        }
+      ]
+    },
+    {
+      "document": "blackrock-7",
+      "instruction": "(b) Schedule 1.1(b) to the Credit Agreement is replaced with a revised Schedule 1.1(b) attached hereto as Exhibit A to this Amendment, which such Schedule 1.1(b) reflects the Commitments of all the Lenders and the L/C Fronting Commitments of all the Issuing Lenders upon the effectiveness of this Amendment.",
+      "expected": [
+        {
+          "op_type": "UNSUPPORTED",
+          "target_path": "",
+          "part": "",
+          "old_text": "",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "blackrock-7",
+      "instruction": "(c) The cover page of the Credit Agreement is hereby amended such that Industrial and Commercial Bank of China Limited, New York Branch is designated as an additional Joint Lead Arranger, Joint Bookrunner and Documentation Agent thereunder.",
+      "expected": [
+        {
+          "op_type": "UNSUPPORTED",
+          "target_path": "",
+          "part": "",
+          "old_text": "",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(a) Section 1.1 of the Credit Agreement is hereby amended by deleting the definitions of “Change in Control”, “Company Sublimit”, “LIBOR” and “Maturity Date” in their entirety and replacing them with the following:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "1.1/def:change-in-control",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Change in Control” means an event or series of events by which any Person or group of Persons (within the meaning of Section 13(d) of the Securities Exchange Act of 1934, as amended) other than the Existing Shareholders shall obtain ownership or control in one or more series of transactions involving the Capital Stock of the Company representing more than fifty percent (50%) of Capital Stock of the Company ordinarily entitled to vote in the election of members of the board of directors of the Company."
+        },
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "1.1/def:company-sublimit",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Company Sublimit” means $3,400,000,000, or such other amount as the Company has notified the Administrative Agent of by delivery to the Administrative Agent of a Company Sublimit Notice; provided that, in the event there is a Defaulting Lender, the Company Sublimit shall be reduced by such Defaulting Lender’s Commitment Percentage for so long as such Lender is a Defaulting Lender. For the avoidance of doubt, upon any such Defaulting Lender being deemed cured in accordance with Section 4.16(h), by replacement of such Defaulting Lender pursuant to Section 4.14(b) or otherwise, the reduction of the Company Sublimit shall be of no further effect."
+        },
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "1.1/def:libor",
+          "part": "",
+          "old_text": "",
+          "new_text": "“LIBOR” means, subject to the implementation of a Replacement Rate in accordance with Section 4.10(c), the rate of interest per annum determined on the basis of the rate for deposits in Dollars or the applicable Alternative Currency in minimum amounts of at least $5,000,000 or the applicable Alternative Currency Amount for a period equal to the applicable Interest Period which appears on the Reuters Page LIBOR01, or its successor page, at approximately 11:00 a.m. (London time) two (2) Business Days prior to the first day of the applicable Interest Period (rounded to the nearest 1/100th of 1%). If, for any reason, such rate does not appear on Reuters Page LIBOR01, or its successor page, then “LIBOR” shall be determined by the Administrative Agent to be the arithmetic average of the rate per annum at which deposits in Dollars in minimum amounts of at least $5,000,000 or the applicable Alternative Currency Amount would be offered by first class banks in the London interbank market to the Administrative Agent at approximately 11:00 a.m. (London time) two (2) Business Days prior to the first day of the applicable Interest Period for a period equal to such Interest Period. Each calculation by the Administrative Agent of LIBOR shall be conclusive and binding for all purposes, absent manifest error. Notwithstanding the foregoing, (i) if LIBOR (including, without limitation, any Replacement Rate with respect thereto) shall be less than zero, such rate shall be deemed to be zero for purposes of this Agreement and (ii) unless otherwise specified in any amendment to this Agreement entered into in accordance with Section 4.10(c), in the event that a Replacement Rate with respect to LIBOR is implemented then all references herein to LIBOR shall be deemed references to such Replacement Rate."
+        },
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "1.1/def:maturity-date",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Maturity Date” means the earliest to occur of (a) March 29, 2024 (as such date may be extended with respect to consenting Lenders pursuant to Section 2.10), (b) the date of termination by the Company pursuant to Section 2.6, or (c) the date of termination pursuant to Section 11.2(a)."
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(b) Section 1.1 of the Credit Agreement is hereby amended by inserting the following new definitions in their respective proper alphabetical order:",
+      "expected": [
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.1",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Beneficial Ownership Certification” means a certification regarding beneficial ownership as required by the Beneficial Ownership Regulation."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.1",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Beneficial Ownership Regulation” means 31 CFR § 1010.230."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.1",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Benefit Plan” means any of (a) an “employee benefit plan” (as defined in ERISA) that is subject to Title I of ERISA, (b) a “plan” as defined in and subject to Section 4975 of the Code or (c) any Person whose assets include (for purposes of ERISA Section 3(42) or otherwise for purposes of Title I of ERISA or Section 4975 of the Code) the assets of any such “employee benefit plan” or “plan”."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.1",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Eighth Amendment Effective Date” means March 29, 2019, the date on which that certain Amendment No. 8 to Five-Year Revolving Credit Agreement became effective."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.1",
+          "part": "",
+          "old_text": "",
+          "new_text": "“PTE” means a prohibited transaction class exemption issued by the U.S. Department of Labor, as any such exemption may be amended from time to time."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.1",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Replacement Rate” has the meaning assigned thereto in Section 4.10(c)."
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(c) The following new Section 1.10 is added to the Credit Agreement immediately after Section 1.9 thereof:",
+      "expected": [
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "1.9",
+          "part": "",
+          "old_text": "",
+          "new_text": "SECTION 1.10. Divisions. Any reference herein to a merger, amalgamation, consolidation, assignment, sale, disposition or transfer, or similar term (and including any reference to the creation of any Subsidiary), shall be deemed to apply to a division of or by a limited liability company, or an allocation of assets to a series of a limited liability company (or the unwinding of such a division or allocation), as if it were a merger, amalgamation, consolidation, assignment, sale, disposition or transfer, or similar term (including the creation of a Subsidiary), as applicable, to, of or with a separate Person. Any division of a limited liability company shall constitute a separate Person hereunder (and each division of any limited liability company that is a Subsidiary, joint venture or any other like term shall also constitute such a Person or entity)."
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(d) Section 4.10(a) of the Credit Agreement is hereby amended by deleting such section in its entirety and replacing it with the following:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "4.10/a",
+          "part": "",
+          "old_text": "",
+          "new_text": "(a) Circumstances Affecting LIBOR Rate and Alternative Currency Availability. Unless and until a Replacement Rate is implemented in accordance with clause (c) below, if with respect to any Interest Period the Administrative Agent or any Lender (after consultation with the Administrative Agent) shall determine that (i) by reason of circumstances affecting the foreign exchange and interbank markets generally, deposits in eurodollars or an Alternative Currency in the applicable amounts are not being quoted via the Reuters Page LIBOR01, or its successor page, or offered to the Administrative Agent or such Lender for such Interest Period, (ii) a fundamental change has occurred in the foreign exchange or interbank markets with respect to any Alternative Currency (including, without limitation, changes in national or international financial, political, or economic conditions or currency exchange rates or exchange controls) or (iii) it has become otherwise materially impractical for the Administrative Agent, the Japanese Yen Lender or the Lenders to make such Loan in an Alternative Currency, then the Administrative Agent shall forthwith give notice thereof to the Company. Thereafter, until the Administrative Agent notifies the Company that such circumstances no longer exist, the obligation of the Lenders under the applicable Credit Facility to make LIBOR Rate Loans, Alternative Currency Loans, or Japanese Yen Loans, as applicable, and the right of the Company to convert any Loan to or continue any Loan as a LIBOR Rate Loan or an Alternative Currency Loan, as applicable, under the applicable Credit Facility shall be suspended, and the applicable Borrower shall repay in full (or cause to be repaid in full) the then outstanding principal amount of each such LIBOR Rate Loan, Alternative Currency Loan, or Japanese Yen Loan, as applicable, under the applicable Credit Facility together with accrued interest thereon, (A) with respect to LIBOR Rate Loans or Alternative Currency Loans, on the last day of the then current Interest Period, if applicable, to such LIBOR Rate Loan or Alternative Currency Loan or convert to LIBOR Rate Loans denominated in Dollars, if available, as applicable, or (B) with respect to Japanese Base Rate Loans, immediately upon the request of the Japanese Yen Lender, or (C) with respect to any LIBOR Rate Loans, convert the then outstanding principal amount of each such LIBOR Rate Loan or Alternative Currency Loan, as applicable, to a Base Rate Loan as of the last day of such Interest Period."
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(e) Section 4.10 of the Credit Agreement is hereby amended by adding the following new clause (c) at the end of such section:",
+      "expected": [
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "4.10",
+          "part": "end",
+          "old_text": "",
+          "new_text": "(c) Alternative Rate of Interest. Notwithstanding anything to the contrary in Section 4.10(a) above, if the Administrative Agent has made the determination (such determination to be conclusive absent manifest error) that (i) the circumstances described in Section 4.10(a)(i) have arisen and that such circumstances are unlikely to be temporary, (ii) any applicable interest rate specified herein is no longer a widely recognized benchmark rate for newly originated loans in the U.S. syndicated loan market in the applicable currency or (iii) the applicable supervisor or administrator (if any) of any applicable interest rate specified herein or any Governmental Authority having, or purporting to have, jurisdiction over the Administrative Agent has made a public statement identifying a specific date after which any applicable interest rate specified herein shall no longer be used for determining interest rates for loans in the U.S. syndicated loan market in the applicable currency, then the Administrative Agent may, to the extent practicable (in consultation with the Company and as determined by the Administrative Agent to be generally in accordance with similar situations in other transactions in which it is serving as administrative agent or otherwise consistent with market practice generally), establish a replacement interest rate (the “Replacement Rate”), in which case, the Replacement Rate shall, subject to the next two sentences, replace such applicable interest rate for all purposes under the Loan Documents unless and until (A) an event described in Section 4.10(a)(i), (c)(i), (c)(ii) or (c)(iii) occurs with respect to the Replacement Rate or (B) the Required Lenders (either directly or through the Administrative Agent) notify the Company that the Replacement Rate does not adequately and fairly reflect the cost to the Lenders of funding the Loans bearing interest at the Replacement Rate. In connection with the establishment and application of the Replacement Rate, this Agreement and the other Loan Documents shall be amended solely with the consent of the Administrative Agent and the Company, as may be necessary or appropriate, in the opinion of the Administrative Agent, to effect the provisions of this Section 4.10(c). Notwithstanding anything to the contrary in this Agreement or the other Loan Documents (including, without limitation, Section 13.2), such amendment shall become effective without any further action or consent of any other party to this Agreement so long as the Administrative Agent shall not have received, within five (5) Business Days of the delivery of such amendment to the Lenders, written notices from such Lenders that in the aggregate constitute Required Lenders, with each such notice stating that such Lender objects to such amendment (which such notice shall note with specificity the particular provisions of the amendment to which such Lender objects). To the extent the Replacement Rate is approved by the Administrative Agent in connection with this clause (c), the Replacement Rate shall be applied in a manner consistent with market practice as reasonably determined by the Administrative Agent (in consultation with the Company); provided that, in each case, to the extent such market practice is not administratively feasible for the Administrative Agent, such Replacement Rate shall be applied as otherwise reasonably determined by the Administrative Agent (in consultation with the Company) (it being understood that any such modification by the Administrative Agent shall not require the consent of, or consultation with, any of the Lenders)."
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(f) Section 8.10 of the Credit Agreement is hereby amended by deleting such section in its entirety and replacing it with the following:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "8.10",
+          "part": "",
+          "old_text": "",
+          "new_text": "SECTION 8.10. Compliance with Anti-Corruption Laws and Sanctions; Beneficial Ownership Regulation. Each Borrower will (a) maintain in effect and enforce policies and procedures reasonably designed to promote compliance in all material respects by each Borrower, its Subsidiaries and their respective directors, officers and employees with Anti-Corruption Laws and applicable Sanctions, (b) notify the Administrative Agent and each Lender that previously received a Beneficial Ownership Certification of any change in the information provided in the Beneficial Ownership Certification that would result in a change to the list of beneficial owners identified therein and (c) promptly upon the reasonable request of the Administrative Agent or any Lender, provide the Administrative Agent or such Lender, as the case may be, any information or documentation requested by it for purposes of complying with the Beneficial Ownership Regulation."
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(i) deleting the “and” after clause (v) thereof",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "13.2",
+          "part": "proviso:second",
+          "old_text": "and",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(ii) inserting the following immediately after such clause (v):",
+      "expected": [
+        {
+          "op_type": "INSERT_TEXT",
+          "target_path": "13.2",
+          "part": "clause:v",
+          "old_text": "",
+          "new_text": "and (vi) the Administrative Agent and the Company may, without the consent of any Lender (but subject to the negative consent rights of the Required Lenders set forth in Section 4.10(c)), enter into amendments or modifications to this Agreement or any of the other Loan Documents or to enter into additional Loan Documents as the Administrative Agent reasonably deems appropriate in order to implement any Replacement Rate or otherwise effectuate the terms of Section 4.10(c) in accordance with the terms of Section 4.10(c)"
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(h) The following new Section 14.10 is added to the Credit Agreement immediately after Section 14.9 thereof:",
+      "expected": [
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "14.9",
+          "part": "",
+          "old_text": "",
+          "new_text": "SECTION 14.10. Certain ERISA Matters.\n(a) Each Lender (x) represents and warrants, as of the Eighth Amendment Effective Date or, if later, the date such Person became a Lender party hereto, to, and (y) covenants, from such date to the date such Person ceases being a Lender party hereto, for the benefit of, the Administrative Agent, each Arranger and their respective Affiliates, and not, for the avoidance of doubt, to or for the benefit of any Borrower, that at least one of the following is and will be true:\n(i) such Lender is not using “plan assets” (within the meaning of Section 3(42) of ERISA or otherwise) of one or more Benefit Plans with respect to such Lender’s entrance into, participation in, administration of and performance of the Loans, the Letters of Credit or the Commitments;\n(ii) the transaction exemption set forth in one or more PTEs, such as PTE 84-14 (a class exemption for certain transactions determined by independent qualified professional asset managers), PTE 95-60 (a class exemption for certain transactions involving insurance company general accounts), PTE 90-1 (a class exemption for certain transactions involving insurance company pooled separate accounts), PTE 91-38 (a class exemption for certain transactions involving bank collective investment funds) or PTE 96-23 (a class exemption for certain transactions determined by in-house asset managers), is applicable with respect to such Lender’s entrance into, participation in, administration of and performance of the Loans, the Letters of Credit, the Commitments and this Agreement;\n(iii) (A) such Lender is an investment fund managed by a “Qualified Professional Asset Manager” (within the meaning of Part VI of PTE 84-14), (B) such Qualified Professional Asset Manager made the investment decision on behalf of such Lender to enter into, participate in, administer and perform the Loans, the Letters of Credit, the Commitments and this Agreement, (C) the entrance into, participation in, administration of and performance of the Loans, the Letters of Credit, the Commitments and this Agreement satisfies the requirements of sub-sections (b) through (g) of Part I of PTE 84-14 and (D) to the best knowledge of such Lender, the requirements of subsection (a) of Part I of PTE 84-14 are satisfied with respect to such Lender’s entrance into, participation in, administration of and performance of the Loans, the Letters of Credit, the Commitments and this Agreement; or\n(iv) such other representation, warranty and covenant as may be agreed in writing between the Administrative Agent, in its sole discretion, and such Lender.\n(b) In addition, unless either (1) sub-clause (i) in the immediately preceding clause (a) is true with respect to a Lender or (2) a Lender has provided another representation, warranty and covenant in accordance with sub-clause (iv) in the immediately preceding clause (a), such Lender further (x) represents and warrants, as of the Eighth Amendment Effective Date or, if later, the date such Person became a Lender party hereto, to, and (y) covenants, from such date to the date such Person ceases being a Lender party hereto, for the benefit of, the Administrative Agent, each Arranger and their respective Affiliates, and not, for the avoidance of doubt, to or for the benefit of any Borrower, that none of the Administrative Agent, any Arranger and their respective Affiliates is a fiduciary with respect to the assets of such Lender involved in such Lender’s entrance into, participation in, administration of and performance of the Loans, the Letters of Credit, the Commitments and this Agreement (including in connection with the reservation or exercise of any rights by the Administrative Agent under this Agreement, any Loan Document or any documents related hereto or thereto)."
+        }
+      ]
+    },
+    {
+      "document": "blackrock-8",
+      "instruction": "(i) Schedule 1.1(b) to the Credit Agreement is replaced with a revised Schedule 1.1(b) attached hereto as Exhibit A to this Amendment, which such Schedule 1.1(b) reflects the Commitments of all the Lenders and the L/C Fronting Commitments of all the Issuing Lenders upon the effectiveness of this Amendment.",
+      "expected": [
+        {
+          "op_type": "UNSUPPORTED",
+          "target_path": "",
+          "part": "",
+          "old_text": "",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "A. Section 1.1 of the Credit Agreement is hereby amended by adding thereto the following definition, which shall be inserted in proper alphabetical order:",
+      "expected": [
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.1",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Foreign Subsidiary” means any Subsidiary that is not a Domestic Subsidiary."
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "B. Section 1.1 of the Credit Agreement is hereby further amended by amending the definition for “Capital Expenditures” by replacing the phrase “under Section 7.2(h) or (i)” in clause (iii) thereof with “under Section 7.2(h), (i) or (j)”.",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "1.1/def:capital-expenditures",
+          "part": "clause:iii",
+          "old_text": "under Section 7.2(h) or (i)",
+          "new_text": "under Section 7.2(h), (i) or (j)"
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "A. Section 6.16(a) of the Credit Agreement is hereby amended by replacing the phrase “clauses (b) through (i) of Section 7.1” in clause (ii) thereof with “clauses (b) through (k) of Section 7.1”.",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "6.16/a",
+          "part": "clause:ii",
+          "old_text": "clauses (b) through (i) of Section 7.1",
+          "new_text": "clauses (b) through (k) of Section 7.1"
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "B. Article VI of the Credit Agreement is hereby amended by adding at the end thereof the following Section 6.22:",
+      "expected": [
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "article-vi",
+          "part": "end",
+          "old_text": "",
+          "new_text": "6.22 Foreign Subsidiaries. Promptly (but in any event within 5 Business Days) notify Agent when the Borrower acquires or forms any Foreign Subsidiary, and, to the extent such Foreign Subsidiary’s Equity Interests are directly owned by the Borrower or any Guarantor, the Borrower or such Guarantor, as applicable, shall promptly (but in any event within 30 days) execute and deliver to Agent a supplement to the Security Agreement and, subject to the last paragraph of Section 1 of the Security Agreement, all certificates representing such Equity Interests of such Foreign Subsidiary (accompanied by irrevocable undated stock powers, duly endorsed in blank)."
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "A. Liens. Section 7.1 of the Credit Agreement is hereby amended by deleting the word “and” at the end of Section 7.1(i), deleting the period at the end of Section 7.1(j) and substituting therefor “; and”, and inserting the following new Section 7.1(k):",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "7.1/i",
+          "part": "end",
+          "old_text": "and",
+          "new_text": ""
+        },
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "7.1/j",
+          "part": "end",
+          "old_text": ".",
+          "new_text": "; and"
+        },
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "7.1",
+          "part": "end",
+          "old_text": "",
+          "new_text": "(k) Liens securing Indebtedness permitted under Section 7.3(j) to the extent such Liens shall be restricted to the assets of the Foreign Subsidiary incurring such Indebtedness."
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "B. Investments. Section 7.2 of the Credit Agreement is hereby amended by deleting the word “and” at the end of Section 7.2(h), deleting the period at the end of Section 7.2(i) and substituting therefor “; and”, and inserting the following new Section 7.2(j):",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "7.2/h",
+          "part": "end",
+          "old_text": "and",
+          "new_text": ""
+        },
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "7.2/i",
+          "part": "end",
+          "old_text": ".",
+          "new_text": "; and"
+        },
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "7.2",
+          "part": "end",
+          "old_text": "",
+          "new_text": "(j) Investments in Foreign Subsidiaries (other than any Dormant Foreign Subsidiaries) by Borrower or any wholly owned Subsidiary Guarantor so long as, after giving effect to such Investment, the aggregate amount of all Investments in Foreign Subsidiaries (other than any Dormant Foreign Subsidiaries) made by the Borrower and its Subsidiaries on or prior to the date of such Investment does not exceed 5% of the consolidated total assets of Borrower and its Subsidiaries as of the most recent fiscal quarter end occurring on or prior to the date of such Investment (it being understood that the amount of Investment made with respect to any Acquisition on the date of such Acquisition shall be the Total Consideration for such Acquisition plus any other Investments made by Borrower or any of its Subsidiaries with respect to such Acquisition)."
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "C. Indebtedness. Section 7.3 of the Credit Agreement is hereby amended by deleting the word “and” at the end of Section 7.3(h), deleting the period at the end of Section 7.3(i) and substituting therefor “; and”, and inserting the following new Section 7.3(j):",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "7.3/h",
+          "part": "end",
+          "old_text": "and",
+          "new_text": ""
+        },
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "7.3/i",
+          "part": "end",
+          "old_text": ".",
+          "new_text": "; and"
+        },
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "7.3",
+          "part": "end",
+          "old_text": "",
+          "new_text": "(j) Indebtedness of any Foreign Subsidiaries (other than any Dormant Foreign Subsidiaries); provided, however, that neither the Borrower nor any Guarantor shall guaranty or provide any other credit support with respect to Indebtedness of any Foreign Subsidiaries."
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "(a) replacing the phrase “Section 7.2(b), (c), (e) or (g)” in clause (iii) thereof with ““Section 7.2(b), (c), (e), (g) or (j)”",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "7.8",
+          "part": "clause:iii",
+          "old_text": "Section 7.2(b), (c), (e) or (g)",
+          "new_text": "Section 7.2(b), (c), (e), (g) or (j)"
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "(b) replacing “or” in front of clause (vi) thereof with a comma",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "7.8",
+          "part": "",
+          "old_text": "or",
+          "new_text": ","
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "(c) inserting the following new clause (vii) at the end thereof:",
+      "expected": [
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "7.8",
+          "part": "end",
+          "old_text": "",
+          "new_text": "(vii) sale by or to the Borrower or any wholly owned Domestic Subsidiary that is a Guarantor to or from any Foreign Subsidiary (other than any Dormant Foreign Subsidiaries) of any products of the Borrower or such wholly owned Domestic Subsidiary that is a Guarantor (or, in case of a sale by such Foreign Subsidiary, certain foreign manufactured products) in the ordinary course of business at a price not lower than the actual cost of such products to the Borrower, such wholly owned Domestic Guarantor or such Foreign Subsidiary (other than any Dormant Foreign Subsidiaries), as applicable"
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "E. Foreign Subsidiaries. OSC. Section 7.11 of the Credit Agreement is hereby amended and restated in its entirety as follows:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "7.11",
+          "part": "",
+          "old_text": "",
+          "new_text": "7.11 Foreign Subsidiaries. OSC. Make any Investments in OSC, any Dormant Foreign Subsidiary or any other Foreign Subsidiary after the Closing Date, Guarantee any obligations of OSC, any Dormant Foreign Subsidiary or any other Foreign Subsidiary after the Closing Date, or otherwise transfer any assets (including the repayment of any intercompany payables) to OSC, any Dormant Foreign Subsidiary or any other Foreign Subsidiary after the Closing Date, except for any Investments in any Foreign Subsidiaries (other than any Dormant Foreign Subsidiaries) permitted under Section 7.2(j) hereof."
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "1.4 Amendments to Article VIII: Events of Default. Section 8.1(j) of the Credit Agreement is hereby amended by replacing the phrase “under clauses (b) through (j) of Section 7.1” therein with “under clauses (b) through (k) of Section 7.1”.",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "8.1/j",
+          "part": "",
+          "old_text": "under clauses (b) through (j) of Section 7.1",
+          "new_text": "under clauses (b) through (k) of Section 7.1"
+        }
+      ]
+    },
+    {
+      "document": "quidel-3",
+      "instruction": "1.5 Substitution of Exhibit D: Form of Compliance Certificate. Exhibit D to the Credit Agreement is hereby amended by deleting such Exhibit D in its entirety and substituting in place thereof a new Exhibit D in the form of Exhibit A to this Amendment.",
+      "expected": [
+        {
+          "op_type": "UNSUPPORTED",
+          "target_path": "",
+          "part": "",
+          "old_text": "",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "genco-3",
+      "instruction": "1. Section 1.02(b) of the Credit Agreement is hereby amended by deleting the text “six” appearing in said section and inserting the text “ten” in lieu thereof.",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "1.02/b",
+          "part": "",
+          "old_text": "six",
+          "new_text": "ten"
+        }
+      ]
+    },
+    {
+      "document": "genco-3",
+      "instruction": "2. Section 1.08 of the Credit Agreement is hereby amended by (i) deleting the text “a one, three, six or, to the extent available and agreed by all Lenders, nine or twelve month period” appearing in the introductory paragraph of said Section and inserting the following text in lieu thereof:",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "1.08",
+          "part": "",
+          "old_text": "a one, three, six or, to the extent available and agreed by all Lenders, nine or twelve month period",
+          "new_text": "(x) any period displayed on Telerate page 3750 (British Bankers’ Association Interest Settlement Rates) (or such other page as may replace such page 3750 on such system or on any other system of the information vendor for the time being designated by the British Bankers’ Association to calculate the BBA Interest Settlement Rate (as defined in the British Bankers’ Association’s Recommended Terms and Conditions dated August 1985)) or (y) such other period of less than 30 days; provided that any Interest Period selected pursuant to this clause (y) shall be approved by the Administrative Agent in its reasonable discretion"
+        }
+      ]
+    },
+    {
+      "document": "genco-3",
+      "instruction": "3. The definition of “Commitment” appearing in Section 11 of the Credit Agreement is hereby amended by deleting said definition in its entirety and inserting the following new definition in lieu thereof:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "11/def:commitment",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Commitment” shall mean, for each Lender, the amount set forth opposite such Lender’s name in Schedule I hereto, as same may be (x) reduced from time to time pursuant to Sections 3.02, 3.03, 4.02 and/or 10 or (y) adjusted from time to time as a result of assignments to or from such Lender pursuant to Section 1.12 or 13.04."
+        }
+      ]
+    },
+    {
+      "document": "genco-3",
+      "instruction": "4. The definition of “Eurodollar Rate” appearing in Section 11 of the Credit Agreement is hereby amended by deleting said definition in its entirety and inserting the following new definition in lieu thereof:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "11/def:eurodollar-rate",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Eurodollar Rate” shall mean with respect to each Interest Period for a Loan, (a) the offered rate (rounded upward to the nearest 1/16 of 1%) for deposits of Dollars for a period equivalent to such period at or about 11:00 A.M. (London time) on the second Business Day before the first day of such period as is displayed on Telerate page 3750 (British Bankers’ Association Interest Settlement Rates) (or such other page as may replace such page 3750 on such system or on any other system of the information vendor for the time being designated by the British Bankers’ Association to calculate the BBA Interest Settlement Rate (as defined in the British Bankers’ Association’s Recommended Terms and Conditions dated August 1985)), provided that (i) if on such date no such rate is so displayed, (ii) if an Interest Period is selected pursuant to clause (y) of Section 1.08 in respect of a Loan or (iii) in the case of the initial Interest Period in respect of a Loan, if less than three Business Days’ prior notice of such Loan shall have been delivered to the Administrative Agent, in each case, the Eurodollar Rate for such period shall be the rate quoted to the Administrative Agent as the offered rate for deposits of Dollars in an amount approximately equal to the amount in relation to which the Eurodollar Rate is to be determined for a period equivalent to such applicable Interest Period by prime banks in the London interbank Eurodollar market at or about 11:00 A.M. (London time) on the second Business Day before the first day of such period, in each case divided (and rounded upward to the nearest 1/16 of 1%) by (b) a percentage equal to 100% minus the then stated maximum rate of all reserve require-ments (in-cluding, without limitation, any marginal, emer-gency, supple-mental, special or other reserves required by applic-able law) applicable to any member bank of the Federal Reserve System in respect of Eurocurrency funding or liabil-ities as defined in Regulation D (or any successor category of liabilities under Regulation D)."
+        }
+      ]
+    },
+    {
+      "document": "genco-3",
+      "instruction": "5. The definition of “Vessel Mortgage” appearing in Section 11 of the Credit Agreement is hereby amended by deleting said definition in its entirety and inserting the following new definition in lieu thereof:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "11/def:vessel-mortgage",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Vessel Mortgage” shall mean (i) a first preferred mortgage in substantially the form of Exhibit L-1 or L-2, or such other form as may be reasonably satisfactory to the Administrative Agent, as such first preferred mortgage may be amended, modified or supplemented from time to time in accordance with the terms hereof and thereof and (ii) a second preferred mortgage in substantially the form of Exhibit L-3, or such other form as may be reasonably satisfactory to the Administrative Agent, as such second preferred mortgage may be amended, modified or supplemented from time to time in accordance with the terms hereof and thereof."
+        }
+      ]
+    },
+    {
+      "document": "genco-3",
+      "instruction": "6. The Credit Agreement is hereby amended by inserting Exhibit L-3 in the form of Exhibit L-3 attached hereto.",
+      "expected": [
+        {
+          "op_type": "UNSUPPORTED",
+          "target_path": "",
+          "part": "",
+          "old_text": "",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "genco-3",
+      "instruction": "7. Schedule I of the Credit Agreement is hereby amended by deleting said Schedule in its entirety and attaching and inserting in lieu thereof a new Schedule I in the form of Schedule I attached hereto.",
+      "expected": [
+        {
+          "op_type": "UNSUPPORTED",
+          "target_path": "",
+          "part": "",
+          "old_text": "",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "wintrust-3",
+      "instruction": "II.1Section 1.01 of the Credit Agreement. Section 1.01 of the Credit Agreement is hereby amended by deleting from the definition of \"Interest Period\" the references to \"seven (7) days or\" and \"two (2)\".",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "1.01/def:interest-period",
+          "part": "",
+          "old_text": "seven (7) days or",
+          "new_text": ""
+        },
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "1.01/def:interest-period",
+          "part": "",
+          "old_text": "two (2)",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "wintrust-3",
+      "instruction": "II.2Section 1.01 of the Credit Agreement. Section 1.01 of the Credit Agreement is hereby amended by deleting from clause (a) of the definition of \"Revolving Credit Maturity Date\" the reference to \"September 14, 2021\" and inserting in lieu thereof a reference to \"September 13, 2022\".",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "1.01/def:revolving-credit-maturity-date",
+          "part": "clause:a",
+          "old_text": "September 14, 2021",
+          "new_text": "September 13, 2022"
+        }
+      ]
+    },
+    {
+      "document": "wintrust-3",
+      "instruction": "II.3Section 1.01 of the Credit Agreement. Section 1.01 of the Credit Agreement is hereby amended by adding each of the below definitions in their proper alphabetical order:",
+      "expected": [
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "\"Erroneous Payment\" has the meaning specified in Section 10.11."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "\"Erroneous Payment Deficiency Assignment\" has the meaning specified in Section 10.11."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "\"Erroneous Payment Impacted Class\" has the meaning specified in Section 10.11."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "\"Erroneous Payment Return Deficiency\" has the meaning specified in Section 10.11."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "\"Payment Recipient\" has the meaning specified in Section 10.11."
+        }
+      ]
+    },
+    {
+      "document": "wintrust-3",
+      "instruction": "II.4Article I of the Credit Agreement. Article I of the Credit Agreement is hereby amended by adding a new Section 1.07 in its proper numerical order to read as follows:",
+      "expected": [
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "article-i",
+          "part": "end",
+          "old_text": "",
+          "new_text": "1.07 Divisions. For all purposes under the Loan Documents, in connection with any division or plan of division under Delaware law (or any comparable event under a different jurisdiction’s laws): (a) if any asset, right, obligation or liability of any Person becomes the asset, right, obligation or liability of a different Person, then it shall be deemed to have been transferred from the original Person to the subsequent Person, and (b) if any new Person comes into existence, such new Person shall be deemed to have been organized on the first date of its existence by the holders of its Equity Interests at such time."
+        }
+      ]
+    },
+    {
+      "document": "wintrust-3",
+      "instruction": "II.5Article X of the Credit Agreement. Article X of the Credit Agreement is hereby amended by adding a new Section 10.11 in its proper numerical order to read as follows:",
+      "expected": [
+        {
+          "op_type": "INSERT_AFTER",
+          "target_path": "article-x",
+          "part": "end",
+          "old_text": "",
+          "new_text": "10.11 Erroneous Payments.\n(a)Each Lender, each other Secured Party and any other party hereto hereby severally agrees that if (i) the Administrative Agent notifies (which such notice shall be conclusive absent manifest error) such Lender or Issuing Lender or any other Secured Party (or the Lender Affiliate of a Secured Party) or any other Person that has received funds from the Administrative Agent or any of its Affiliates, either for its own account or on behalf of a Lender or other Secured Party (each such recipient, a \"Payment Recipient\") that the Administrative Agent has determined in its sole discretion that any funds received by such Payment Recipient were erroneously transmitted to, or otherwise erroneously or mistakenly received by, such Payment Recipient (whether or not known to such Payment Recipient) or (ii) any Payment Recipient receives any payment from the Administrative Agent (or any of its Affiliates) (x) that is in a different amount than, or on a different date from, that specified in a notice of payment, prepayment or repayment sent by the Administrative Agent (or any of its Affiliates) with respect to such payment, prepayment or repayment, as applicable, (y) that was not preceded or accompanied by a notice of payment, prepayment or repayment sent by the Administrative Agent (or any of its Affiliates) with respect to such payment, prepayment or repayment, as applicable, or (z) that such Payment Recipient otherwise becomes aware was transmitted or received in error or by mistake (in whole or in part) then, in each case, an error in payment shall be presumed to have been made (any such amounts specified in clauses (i) or (ii) of this Section 10.11(a), whether received as a payment, prepayment or repayment of principal, interest, fees, distribution or otherwise; individually and collectively, an \"Erroneous Payment\"), then, in each case, such Payment Recipient is deemed to have knowledge of such error at the time of its receipt of such Erroneous Payment; provided that nothing in this Section shall require the Administrative Agent to provide any of the notices specified in clauses (i) or (ii) above. Each Payment Recipient agrees that it shall not assert any right or claim to any Erroneous Payment, and hereby waives any claim, counterclaim, defense or right of set-off or recoupment with respect to any demand, claim or counterclaim by the Administrative Agent for the return of any Erroneous Payments, including without limitation waiver of any defense based on \"discharge for value\" or any similar doctrine.\n(b)Without limiting the immediately preceding clause (a), each Payment Recipient agrees that, in the case of clause (a)(ii) above, it shall promptly notify the Administrative Agent in writing of such occurrence.\n(c)In the case of either clause (a)(i) or (a)(ii) above, such Erroneous Payment shall at all times remain the property of the Administrative Agent and shall be segregated by the Payment Recipient and held in trust for the benefit of the Administrative Agent, and upon demand from the Administrative Agent such Payment Recipient shall (or, shall cause any Person who received any portion of an Erroneous Payment on its behalf to), promptly, but in all events no later than one Business Day thereafter, return to the Administrative Agent the amount of any such Erroneous Payment (or portion thereof) as to which such a demand was made in same day funds and in the currency so received, together with interest thereon in respect of each day from and including the date such Erroneous Payment (or portion thereof) was received by such Payment Recipient to the date such amount is repaid to the Administrative Agent at the greater of the Federal Funds Rate and a rate determined by the Administrative Agent in accordance with banking industry rules on interbank compensation from time to time in effect.\n(d)In the event that an Erroneous Payment (or portion thereof) is not recovered by the Administrative Agent for any reason, after demand therefor by the Administrative Agent in accordance with immediately preceding clause (c), from any Lender that is a Payment Recipient or an Affiliate of a Payment Recipient (such unrecovered amount as to such Lender, an \"Erroneous Payment Return Deficiency\"), then at the sole discretion of the Administrative Agent and upon the Administrative Agent's written notice to such Lender (i) such Lender shall be deemed to have made a cashless assignment of the full face amount of the portion of its Loans (but not its Revolving Credit Commitments) of the relevant class with respect to which such Erroneous Payment was made (the \"Erroneous Payment Impacted Class\") to the Administrative Agent or, at the option of the Administrative Agent, the Administrative Agent's applicable lending affiliate in an amount that is equal to the Erroneous Payment Return Deficiency (or such lesser amount as the Administrative Agent may specify) (such assignment of the Loans (but not Revolving Credit Commitments) of the Erroneous Payment Impacted Class, the \"Erroneous Payment Deficiency Assignment\") plus any accrued and unpaid interest on such assigned amount, without further consent or approval of any party hereto and without any payment by the Administrative Agent or its applicable lending affiliate as the assignee of such Erroneous Payment Deficiency Assignment. Without limitation of its rights hereunder, the Administrative Agent may cancel any Erroneous Payment Deficiency Assignment at any time by written notice to the applicable assigning Lender and upon such revocation all of the Loans assigned pursuant to such Erroneous Payment Deficiency Assignment shall be reassigned to such Lender without any requirement for payment or other consideration. The parties hereto acknowledge and agree that (1) any assignment contemplated in this clause (d) shall be made without any requirement for any payment or other consideration paid by the applicable assignee or received by the assignor, (2) the provisions of this clause (d) shall govern in the event of any conflict with the terms and conditions of Section 11.06 and (3) the Administrative Agent may reflect such assignments in the Register without further consent or action by any other Person.\n(e)Each party hereto hereby agrees that (x) in the event an Erroneous Payment (or portion thereof) is not recovered from any Payment Recipient that has received such Erroneous Payment (or portion thereof) for any reason, the Administrative Agent (1) shall be subrogated to all the rights of such Payment Recipient with respect to such amount and (2) is authorized to set off, net and apply any and all amounts at any time owing to such Payment Recipient under any Loan Document, or otherwise payable or distributable by the Administrative Agent to such Payment Recipient from any source, against any amount due to the Administrative Agent under this Section 10.11 or under the indemnification provisions of this Agreement, (y) the receipt of an Erroneous Payment by a Payment Recipient shall not for the purpose of this Agreement be treated as a payment, prepayment, repayment, discharge or other satisfaction of any Obligations owed by the Borrower or any other credit party, except, in each case, to the extent such Erroneous Payment is, and solely with respect to the amount of such Erroneous Payment that is, comprised of funds received by the Administrative Agent from the Borrower or any other credit party for the purpose of making for a payment on the Obligations and (z) to the extent that an Erroneous Payment was in any way or at any time credited as payment or satisfaction of any of the Obligations, the Obligations or any part thereof that were so credited, and all rights of the Payment Recipient, as the case may be, shall be reinstated and continue in full force and effect as if such payment or satisfaction had never been received, except, in each case, to the extent such Erroneous Payment is, and solely with respect to the amount of such Erroneous Payment that is, comprised of funds received by the Administrative Agent from the Borrower or any other credit party for the purpose of making a payment on the Obligations.\n(f)Each party's obligations under this Section 10.11 shall survive the resignation or replacement of the Administrative Agent or any transfer of right or obligations by, or the replacement of, a Lender, the termination of the Revolving Credit Commitments or the repayment, satisfaction or discharge of all Obligations (or any portion thereof) under any Loan Document.\n(g)Except as set forth in clause (a) above, nothing in this Section 10.11 will constitute a waiver or release of any claim of any party hereunder arising from any Payment Recipient's receipt of an Erroneous Payment."
+        }
+      ]
+    },
+    {
+      "document": "playa",
+      "instruction": "(a)Section 1.01 of the Credit Agreement is hereby amended by adding in the appropriate alphabetical order the following new definitions:",
+      "expected": [
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Cap Cana Construction Period” means the period from and including July 1, 2019 through and including June 30, 2020."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Cap Cana Project” means [the construction and development of the Hyatt Zilara Cap Cana and Hyatt Ziva Cap Cana in Punta Cana, Dominican Republic.]"
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Third Amendment” means the Third Amendment to Amended & Restated Credit Agreement, dated as of March 19, 2019, among the Borrower, Holdings, the other Guarantors party thereto, the Administrative Agent and each Revolving Credit Lender party thereto collectively constituting the Required Revolving Credit Lenders."
+        },
+        {
+          "op_type": "ADD_DEFINITION",
+          "target_path": "1.01",
+          "part": "",
+          "old_text": "",
+          "new_text": "“Third Amendment Effective Date” shall have the meaning provided in the Third Amendment."
+        }
+      ]
+    },
+    {
+      "document": "playa",
+      "instruction": "(b) Section 1.01 of the Credit Agreement is hereby amended by deleting the definition of “Consolidated Secured Net Leverage Ratio Level”.",
+      "expected": [
+        {
+          "op_type": "DELETE_NODE",
+          "target_path": "1.01/def:consolidated-secured-net-leverage-ratio-level",
+          "part": "",
+          "old_text": "",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "document": "playa",
+      "instruction": "(c)Section 2.02(a) of the Credit Agreement is hereby amended by deleting clauses (v) and (vi) thereof and inserting the following in lieu thereof:",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "2.02/a",
+          "part": "clause:v",
+          "old_text": "",
+          "new_text": "(v) if applicable, the duration of the Interest Period with respect thereto,"
+        },
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "2.02/a",
+          "part": "clause:vi",
+          "old_text": "",
+          "new_text": "(vi) wire instructions of the account(s) to which funds are to be disbursed (it being understood, for the avoidance of doubt, that the amount to be disbursed to any particular account may be less than the minimum or multiple limitations set forth above so long as the aggregate amount to be disbursed to all such accounts pursuant to such Borrowing meets such minimums and multiples) and (vii) with respect to any Revolving Credit Borrowing during the Cap Cana Construction Period, the principal amount of proceeds of such Revolving Credit Borrowing to be used in connection with the Cap Cana Project."
+        }
+      ]
+    },
+    {
+      "document": "playa",
+      "instruction": "(d)Section 7.11 of the Credit Agreement is hereby amended by amending and restating it in its entirety as follows:",
+      "expected": [
+        {
+          "op_type": "REPLACE_NODE",
+          "target_path": "7.11",
+          "part": "",
+          "old_text": "",
+          "new_text": "In respect of the Revolving Credit Facility and commencing with the first full fiscal quarter after the Closing Date and for each fiscal quarter thereafter, if the aggregate amount of outstanding Revolving Credit Loans (including Swingline Loans) and Letters of Credit (to the extent not Cash Collateralized or backstopped) in excess of $10,000,000 exceeds 35.0% of the aggregate Revolving Credit Commitments under the Revolving Credit Facility, permit the Consolidated Secured Net Leverage Ratio as of the last day of such Test Period to exceed 4.75:1.00; provided, that, solely for purposes of this Section 7.11, during the Cap Cana Construction Period (i) the aggregate amount of outstanding Revolving Credit Loans shall exclude the lesser of (x) $50,000,000 and (y) the aggregate amount of Revolving Credit Loans borrowed in connection with the development of the Cap Cana Project after the Third Amendment Effective Date and (ii) the definition of Consolidated Secured Net Debt shall exclude the lesser of (x) $50,000,000 and (y) the aggregate amount of Revolving Credit Loans borrowed in connection with the development of the Cap Cana Project after the Third Amendment Effective Date; provided further, that, at any time after the Cap Cana Construction Period, any amounts excluded from the aggregate amount of Revolving Credit Loans or the definition of Consolidated Secured Net Debt, in each case, pursuant to the preceding proviso will no longer be excluded for purposes of this Section 7.11."
+        }
+      ]
+    },
+    {
+      "document": "playa",
+      "instruction": "(e)Section 8.01(b) of the Credit Agreement is hereby amended by deleting the reference to “Revolving Loans” appearing therein and inserting “Revolving Credit Loans” in lieu thereof.",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "8.01/b",
+          "part": "",
+          "old_text": "Revolving Loans",
+          "new_text": "Revolving Credit Loans"
+        }
+      ]
+    },
+    {
+      "document": "playa",
+      "instruction": "(f)Section 10.01(b) of the Credit Agreement is hereby amended by deleting the references to “Revolving Loans” appearing therein and inserting “Revolving Credit Loans” in lieu thereof.",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "10.01/b",
+          "part": "all",
+          "old_text": "Revolving Loans",
+          "new_text": "Revolving Credit Loans"
+        }
+      ]
+    },
+    {
+      "document": "align-3",
+      "instruction": "SECTION 1. Amendments to Existing Credit Agreement. Effective as of, and subject to the occurrence of, the Third Amendment Effective Date (as defined below), Section 6.04(t) of the Existing Credit Agreement is hereby amended by deleting the stricken text (indicated textually in the same manner as the following: stricken text) inserting the double-underlined text (indicated textually in the same manner as the following: double-underlined text) as follows:",
+      "expected": [
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "6.04/t",
+          "part": "",
+          "old_text": "$175.0",
+          "new_text": "$750.0"
+        },
+        {
+          "op_type": "REPLACE_TEXT",
+          "target_path": "6.04/t",
+          "part": "",
+          "old_text": "$350.0",
+          "new_text": "$1,500.0"
+        }
+      ]
+    }
+  ]
+}
