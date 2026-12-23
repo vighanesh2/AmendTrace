@@ -111,6 +111,14 @@ def test_table_keeps_its_rows():
     assert tree.find("1.1/p1").text == "I | 0.75%\nII | 1%"
 
 
+def test_table_percent_sign_and_symbol_font():
+    row = (
+        '<tr><td><font style="font-family:Symbol">&#179;</font> AA-</td><td>0.6</td><td>%</td></tr>'
+    )
+    tree = parse(line("SECTION 1.1. Rates:"), f"<table>{row}</table>")
+    assert tree.find("1.1/p1").text == "≥ AA- | 0.6%"
+
+
 def test_words_split_across_tags_stay_whole():
     tree = parse(line("SECTION 1.1. Com<font>mit</font>ment &amp; Fee"))
     assert tree.find("1.1").text == "Commitment & Fee"

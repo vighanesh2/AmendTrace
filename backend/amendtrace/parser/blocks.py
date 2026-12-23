@@ -12,6 +12,8 @@ BLOCK_TAGS = {"div", "p", "table", "tr", "td", "th", "li", "ul", "ol", "center",
 VOID_TAGS = {"br", "hr", "img", "meta", "link", "input", "col", "wbr"}
 SKIPPED_TAGS = {"script", "style", "title"}
 POINTS_PER_UNIT = {"pt": 1.0, "px": 0.75, "in": 72.0, "em": 12.0}
+# The old Symbol font draws these characters as something else.
+SYMBOL_FONT = {"³": "≥", "£": "≤"}
 PAGE_NUMBER = re.compile(r"[-–]?\s*(\d{1,4}|[ivxlc]{1,7})\s*[-–]?")
 
 
@@ -139,6 +141,10 @@ class _Reader(HTMLParser):
             "u" in style or "underline" in style.get("text-decoration", "")
             for _, style in self._open
         )
+        if value in SYMBOL_FONT and any(
+            style.get("font-family", "").strip("'\"") == "symbol" for _, style in self._open
+        ):
+            value = SYMBOL_FONT[value]
         self._chars.append(_Char(value, self._position() if offset is None else offset, underlined))
 
     def _add_to_table(self, separator: str) -> None:
@@ -206,7 +212,8 @@ def _tidy_table(chars: list[_Char]) -> list[_Char]:
         content = _collapse_spaces(cell)
         cell.clear()
         if content:
-            if row:
+            # Filings often put a closing "%" or ")" in a cell of its own.
+            if row and content[0].value not in "%)":
                 row.extend(_Char(value, content[0].offset, False) for value in " | ")
             row.extend(content)
 

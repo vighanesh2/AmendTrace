@@ -1,0 +1,206 @@
+{
+  "notes": [
+    "Written by hand to test the apply engine. Wording is copied from the filings, except that nested quotation marks become ordinary ones.",
+    "Amendment 1 says 'the definition of \"Commitments\"', but the agreement defines only \"Commitment\". The operation here uses the corrected target a reviewer would choose."
+  ],
+  "amendments": {
+    "1": [
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:applicable-percentage/p1",
+        "source_quote": "(i) deleting the table in the definition of “Applicable Percentage” in its entirety and replacing it with the following:",
+        "new_text": "Applicable Percentage Per Annum\nLevel | Debt Rating | LIBOR Rate/ LIBOR Market Index Rate | Base Rate/ Japanese Base Rate | Commitment Fee\nI | > AA- | 0.750% | 0.000% | 0.060%\nII | A+ | 0.875% | 0.000% | 0.080%\nIII | A | 1.000% | 0.000% | 0.100%\nIV | A- | 1.125% | 0.125% | 0.125%\nV | ≤ BBB+ | 1.375% | 0.375% | 0.175%"
+      },
+      {
+        "op_type": "INSERT_TEXT",
+        "target_path": "1.1/def:commitment",
+        "source_quote": "(ii) adding the following sentence to the end of the definition of “Commitments” contained therein:",
+        "new_text": "The Commitment of each Lender is set forth opposite such Lender’s name on Schedule 1.1(b) or in the Register (giving effect to any Assignment and Assumption), as applicable, as such amount may be adjusted from time to time in accordance with this Agreement."
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:maturity-date",
+        "source_quote": "(iii) deleting the following definitions in their entirety and replacing them with the following:",
+        "new_text": "“Maturity Date” means the earliest to occur of (a) March 30, 2017 (as such date may be extended with respect to consenting Lenders pursuant to Section 2.10), (b) the date of termination by the Company pursuant to Section 2.6, or (c) the date of termination pursuant to Section 11.2(a)."
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:non-consenting-lender",
+        "source_quote": "(iii) deleting the following definitions in their entirety and replacing them with the following:",
+        "new_text": "“Non-Consenting Lender” means any Lender that either (a) has not consented to any proposed amendment, modification, waiver or termination of any Loan Document which, pursuant to Section 13.2, requires the consent of such Lender and with respect to which the Required Lenders shall have granted their consent or (b) constitutes a Non-Consenting Lender with respect to any requested extension of the Maturity Date pursuant to Section 2.10."
+      },
+      {
+        "op_type": "INSERT_AFTER",
+        "target_path": "2.9",
+        "source_quote": "(b) Article II of the Credit Agreement is hereby amended by adding the following new Section 2.10 immediately after the end of Section 2.9.",
+        "new_text": "SECTION 2.10. Extension of Maturity Date in respect of Revolving Credit Facility.\n(a) Requests for Extension. The Company may, by notice to the Administrative Agent (who shall promptly notify the Lenders) made not later than 35 days prior to the latest Maturity Date in effect hereunder in respect of the Revolving Credit Facility (the “Existing Maturity Date”), make up to two requests that each Revolving Credit Lender extend such Lender’s Maturity Date in respect of the Revolving Credit Facility for an additional period of time equal to exactly one year from the Existing Maturity Date (the date of such request, the “Extension Request Date”), which notice shall set forth the desired effective date (which shall be a Business Day) for such extension (the “Requested Extension Date”) and the desired extended Maturity Date (the “Extended Maturity Date”).\n(b) Lender Elections to Extend. Each Revolving Credit Lender, acting in its sole and individual discretion, shall, by notice to the Administrative Agent given not later than the date (the “Notice Date”) that is 15 days after the Extension Request Date, advise the Administrative Agent whether or not such Revolving Credit Lender agrees to such extension, and each Revolving Credit Lender that determines not to so extend its Maturity Date shall notify the Administrative Agent of such fact promptly after such determination (but in any event no later than the Notice Date) and shall constitute a “Non-Consenting Lender” hereunder, and any Revolving Credit Lender that does not so advise the Administrative Agent on or before the Notice Date shall be deemed to be a Non-Consenting Lender with respect to such extension. The election of any Revolving Credit Lender to agree to such extension shall not obligate any other Revolving Credit Lender to so agree.\n(c) Notification by Administrative Agent. The Administrative Agent shall notify the Company of each Revolving Credit Lender’s determination under this Section no later than the date 20 days after the Extension Request Date (or, if such date is not a Business Day, on the next preceding Business Day).\n(d) Additional Commitment Lenders. The Company shall have the right to replace each Non-Consenting Lender with, and add as “Revolving Credit Lenders” under this Agreement in place thereof, one or more Eligible Assignees (each, an “Additional Commitment Lender”) as provided in Section 4.14; provided that each of such Additional Commitment Lenders shall enter into an Assignment and Assumption in connection with any such extension of the Maturity Date pursuant to which such Additional Commitment Lender shall undertake a Revolving Credit Commitment (and, if any such Additional Commitment Lender is already a Revolving Credit Lender, its Revolving Credit Commitment shall be in addition to any other Revolving Credit Commitment of such Lender hereunder on such date) from one or more Non-Consenting Lenders. Additional Commitment Lenders shall only become Revolving Lenders pursuant to Section 4.14 if the extension request is approved pursuant to subsection (e) below.\n(e) Minimum Extension Requirement. Solely to the extent the total of the Revolving Credit Commitments of the Revolving Credit Lenders (including the Additional Commitment Lenders) that have agreed to extend their Maturity Date (each, including the Additional Commitment Lenders, an “Extending Lender”) shall be more than 50% of the Aggregate Commitments in effect immediately prior to the Requested Extension Date, then, effective as of the Requested Extension Date, the Maturity Date of each Extending Lender shall be extended to the Extended Maturity Date.\n(f) Changes to Applicable Percentage. In connection with any extension of the Maturity Date made pursuant to this Section 2.10, the Applicable Percentage applicable to Loans made and to be made by Extending Lenders may be modified without any consent of any Non-Consenting Lender, provided that no such modification shall apply to the Loans of the Non-Consenting Lenders unless the Company and the Administrative Agent (without any requirement of consultation with or approval by any Non-Consenting Lender) determine that such change should apply to the Loans of the Non-Consenting Lenders and either (i) such Non-Consenting Lender has consented to such change (notwithstanding its not consenting to the extension of the Maturity Date) or (ii) such change represents an increase in the Applicable Percentage applicable to the Loans of the Non-Consenting Lenders.\n(g) Conditions to Effectiveness of Extensions. As a condition precedent to such extension, the Company shall deliver to the Administrative Agent a certificate of each Borrower and Guarantor dated as of the Requested Extension Date signed by a Responsible Officer of such Person (i) certifying and attaching the resolutions adopted by such Person approving or consenting to such extension and (ii) in the case of the Company, certifying that, before and after giving effect to such extension, (A) the representations and warranties contained in Article VI are true and correct in all material respects on and as of the Requested Extension Date with the same effect as if made on and as of such date, except for any representation and warranty made as of an earlier date, which representation and warranty shall remain true and correct in all material respects as of such earlier date, and (B) no Default exists. In addition, on the Maturity Date of each Non-Consenting Lender, the Borrowers shall (x) prepay any Revolving Credit Loans outstanding on such date (and pay any additional amounts required pursuant to Section 4.11) to the extent necessary to keep outstanding Revolving Credit Loans ratable with any revised Commitment Percentages of the respective Lenders effective as of such date and (y) make such other prepayments of Revolving Loans (including any additional amounts required pursuant to Section 4.11) and/or Swingline Loans outstanding on such date and/or cash collateralize Letters of Credit in accordance with, and to the extent necessary to comply with, Section 2.5(b) after giving effect to the reduction in Commitments occurring on such Maturity Date.\n(h) Extension by Additional Lenders. At any time after the effectiveness of an extension of the Maturity Date pursuant to this Section 2.10 but prior to the Maturity Date in effect with regard to such Lender prior to it becoming an Extending Lender, any Lender that is originally a Non-Consenting Lender in connection with any extension that becomes effective may, prior to the effectiveness of any assignment of such Non-Consenting Lender’s Commitment pursuant to Section 4.14, agree to become an Extending Lender by a writing delivered to the Administrative Agent and the Company, and promptly after receipt of such writing by the Administrative Agent, such Lender shall be an Extending Lender.\n(i) Conflicting Provisions. This Section shall supersede any provisions in Section 4.4, 4.6 or 13.2 to the contrary.",
+        "new_headings": [
+          "Extension of Maturity Date in respect of Revolving Credit Facility",
+          "Requests for Extension",
+          "Lender Elections to Extend",
+          "Notification by Administrative Agent",
+          "Additional Commitment Lenders",
+          "Minimum Extension Requirement",
+          "Changes to Applicable Percentage",
+          "Conditions to Effectiveness of Extensions",
+          "Extension by Additional Lenders",
+          "Conflicting Provisions"
+        ]
+      },
+      {
+        "op_type": "REPLACE_TEXT",
+        "target_path": "13.1/a",
+        "source_quote": "(c) Section 13.1(a) of the Credit Agreement is hereby amended by deleting the reference to “Robert P. Connolly, Esquire” therein.",
+        "old_text": "Robert P. Connolly, Esquire",
+        "new_text": ""
+      },
+      {
+        "op_type": "REPLACE_TEXT",
+        "target_path": "13.2",
+        "source_quote": "(d) Section 13.2 of the Credit Agreement is hereby amended by deleting the first sentence thereof (but not deleting subsections (a) through (h) thereof or any provisos or paragraphs thereafter) in its entirety and replacing it with the following:",
+        "old_text": "Except as set forth below or as specifically provided in any Loan Document, any term, covenant, agreement or condition of this Agreement or any of the other Loan Documents may be amended or waived by the Lenders, and any consent given by the Lenders, if, but only if, such amendment, waiver or consent is in writing signed by the Required Lenders (or by the Administrative Agent with the consent of the Required Lenders) and delivered to the Administrative Agent and, in the case of an amendment, signed by the Company and each Designated Borrower; provided, that no amendment, waiver or consent shall:",
+        "new_text": "Except as set forth below or as specifically provided in any Loan Document, any term, covenant, agreement or condition of this Agreement or any of the other Loan Documents may be amended or waived by the Lenders, and any consent given by the Lenders, if, but only if, such amendment, waiver or consent is in writing signed by the Required Lenders (or by the Administrative Agent with the consent of the Required Lenders) and delivered to the Administrative Agent and, in the case of an amendment, signed by the Company and each Designated Borrower; provided that, except as expressly provided in Section 2.10 hereof, no amendment, waiver or consent shall:"
+      }
+    ],
+    "2": [
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:maturity-date",
+        "source_quote": "(a) Section 1.1 of the Credit Agreement is hereby amended by deleting the definition of “Maturity Date” in its entirety and replacing it with the following:",
+        "new_text": "“Maturity Date” means the earliest to occur of (a) March 28, 2018 (as such date may be extended with respect to consenting Lenders pursuant to Section 2.10), (b) the date of termination by the Company pursuant to Section 2.6, or (c) the date of termination pursuant to Section 11.2(a)."
+      }
+    ],
+    "3": [
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:applicable-percentage/p1",
+        "source_quote": "(i) deleting the table in the definition of “Applicable Percentage” in its entirety and replacing it with the following:",
+        "new_text": "Applicable Percentage Per Annum\nLevel | Debt Rating (S&P / Moody’s) | LIBOR Rate/ LIBOR Market Index Rate | Base Rate/ Japanese Base Rate | Commitment Fee\nI | ≥ AA- / Aa3 | 0.625% | 0.000% | 0.060%\nII | A+ / A1 | 0.750% | 0.000% | 0.070%\nIII | A / A2 | 0.875% | 0.000% | 0.080%\nIV | A- / A3 | 1.000% | 0.000% | 0.100%\nV | ≤ BBB+ / Baa1 | 1.250% | 0.250% | 0.150%"
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:dollar-amount",
+        "source_quote": "(ii) deleting the definitions of “Dollar Amount,” “Extensions of Credit,” “Fronted Letter of Credit,” “Issuing Lender,” “Letter of Credit Application,” and “Maturity Date” in their entirety and replacing them with the following:",
+        "new_text": "“Dollar Amount” means (a) with respect to each Revolving Credit Loan made or continued (or to be made or continued), or Letter of Credit issued, increased or extended (or to be issued, increased or extended), in Dollars, the principal or face amount, as applicable, thereof, (b) with respect to each Revolving Credit Loan made or continued (or to be made or continued) or Letter of Credit issued, increased or extended (or to be issued, increased or extended) in an Alternative Currency, the amount of Dollars which is equivalent to the principal amount of such Revolving Credit Loan, or face amount of such Letter of Credit, as applicable, at the most favorable spot exchange rate for the applicable Borrower as determined by the Administrative Agent at approximately 11:00 a.m. (the time of the Administrative Agent’s Correspondent) two (2) Business Days before such Loan is made or continued (or to be made or continued) or Letter of Credit is issued, increased or extended (or to be issued, increased or extended) and (c) with respect to each Japanese Yen Loan made or continued (or to be made or continued), the amount of Dollars which is equivalent to the principal amount of such Japanese Yen Loan at the most favorable spot exchange rate for the applicable Borrower as determined by the Japanese Yen Lender at approximately 11:00 a.m. (Tokyo time) one (1) Business Day before such Japanese Yen Loan is made or continued (or to be made or continued). When used with respect to any other sum expressed in an Alternative Currency, “Dollar Amount” shall mean the amount of Dollars which is equivalent to the amount so expressed in such Alternative Currency at the most favorable spot exchange rate for the applicable Borrower as determined by the Administrative Agent or Japanese Yen Lender, as applicable, to be available to it at the relevant time."
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:extensions-of-credit",
+        "source_quote": "(ii) deleting the definitions of “Dollar Amount,” “Extensions of Credit,” “Fronted Letter of Credit,” “Issuing Lender,” “Letter of Credit Application,” and “Maturity Date” in their entirety and replacing them with the following:",
+        "new_text": "“Extensions of Credit” means, as to any Lender at any time, (a) an amount equal to the sum of (i) the aggregate principal amount of all Revolving Credit Loans made by such Lender then outstanding, (ii) such Lender’s L/C Obligations then outstanding, (iii) such Lender’s Commitment Percentage of the Japanese Yen Loans then outstanding and (iv) such Lender’s Commitment Percentage of the Swingline Loans then outstanding, or (b) the making of, or participation in, any Loan or participation in, or issuance, increase or extension of, any Letter of Credit by such Lender, as the context requires."
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:fronted-letter-of-credit",
+        "source_quote": "(ii) deleting the definitions of “Dollar Amount,” “Extensions of Credit,” “Fronted Letter of Credit,” “Issuing Lender,” “Letter of Credit Application,” and “Maturity Date” in their entirety and replacing them with the following:",
+        "new_text": "“Fronted Letter of Credit” means a standby Letter of Credit issued by an Issuing Lender having an L/C Fronting Commitment in which each Lender purchases a risk participation pursuant to Section 3.4."
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:issuing-lender",
+        "source_quote": "(ii) deleting the definitions of “Dollar Amount,” “Extensions of Credit,” “Fronted Letter of Credit,” “Issuing Lender,” “Letter of Credit Application,” and “Maturity Date” in their entirety and replacing them with the following:",
+        "new_text": "“Issuing Lender” means (a) in the case of Fronted Letters of Credit, each Lender having an L/C Fronting Commitment, in its capacity as the issuer of any Fronted Letter of Credit, or any successor thereto and (b) in the case of Several Letters of Credit, the L/C Agent. References to “the Issuing Lender” herein shall mean “an Issuing Lender” or “the applicable Issuing Lender” or “such Issuing Lender” or “each Issuing Lender” or similar constructions, as the context may indicate."
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:letter-of-credit-application",
+        "source_quote": "(ii) deleting the definitions of “Dollar Amount,” “Extensions of Credit,” “Fronted Letter of Credit,” “Issuing Lender,” “Letter of Credit Application,” and “Maturity Date” in their entirety and replacing them with the following:",
+        "new_text": "“Letter of Credit Application” means an application, in the form attached hereto as Exhibit K requesting the Issuing Lender to issue a Letter of Credit, as such Exhibit may be amended or modified from time to time by the Administrative Agent in its reasonable discretion with the consent of the Company."
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "1.1/def:maturity-date",
+        "source_quote": "(ii) deleting the definitions of “Dollar Amount,” “Extensions of Credit,” “Fronted Letter of Credit,” “Issuing Lender,” “Letter of Credit Application,” and “Maturity Date” in their entirety and replacing them with the following:",
+        "new_text": "“Maturity Date” means the earliest to occur of (a) March 28, 2019 (as such date may be extended with respect to consenting Lenders pursuant to Section 2.10), (b) the date of termination by the Company pursuant to Section 2.6, or (c) the date of termination pursuant to Section 11.2(a)."
+      },
+      {
+        "op_type": "ADD_DEFINITION",
+        "target_path": "1.1",
+        "source_quote": "(iii) adding the following definition of “L/C Fronting Commitment” in appropriate alphabetical order:",
+        "new_text": "“L/C Fronting Commitment” means, as to any Issuing Lender, the obligation of such Issuing Lender to issue Fronted Letters of Credit for the account of the Borrower from time to time in an aggregate amount up to the amount set forth opposite the name of each such Issuing Lender on Schedule 1.1(b) or such greater amount (but not in excess of the L/C Commitment) as is agreed to by such Issuing Lender, in its sole discretion, from time to time after request by the Company."
+      },
+      {
+        "op_type": "REPLACE_TEXT",
+        "target_path": "3.1/a",
+        "source_quote": "(c) Section 3.1(a) of the Credit Agreement is hereby amended by deleting clause (i) thereof in its entirety and replacing it with the following:",
+        "old_text": "(i) the Issuing Lender, in reliance on the agreements of the L/C Participants set forth in Section 3.4(a), agrees to issue Fronted Letters of Credit for the account of any Borrower on any Business Day from and after the Closing Date in such form as may be approved from time to time by the Issuing Lender,",
+        "new_text": "(i) each Issuing Lender having an L/C Fronting Commitment, in reliance on the agreements of the L/C Participants set forth in Section 3.4(a), agrees to issue Fronted Letters of Credit in an aggregate Dollar Amount at any time outstanding not to exceed its L/C Fronting Commitment for the account of any Borrower on any Business Day from and after the Closing Date in such form as may be approved from time to time by such Issuing Lender,"
+      },
+      {
+        "op_type": "INSERT_TEXT",
+        "target_path": "3.1/d",
+        "source_quote": "(d) Section 3.1(d) of the Credit Agreement is hereby amended by adding the following immediately after clause (iii) thereof:",
+        "old_text": "not adverse in any material respect to the interests of the Lenders)",
+        "new_text": "or (iv) in the case of Fronted Letters of Credit, after giving effect thereto, the maximum amount of all Fronted Letters of Credit issued by such Issuing Lender shall exceed Dollar Amount of the L/C Fronting Commitment of such Issuing Lender."
+      },
+      {
+        "op_type": "REPLACE_TEXT",
+        "target_path": "3.2",
+        "source_quote": "(e) Section 3.2 of the Credit Agreement is hereby amended by deleting the first sentence thereof in its entirety and replacing it with the following:",
+        "old_text": "The Company may from time to time request that the Issuing Lender issue a Letter of Credit by delivering to the Issuing Lender at the Administrative Agent’s Office a Letter of Credit Application therefor, completed to the satisfaction of the Issuing Lender, and such other certificates, documents and other papers and information as the Issuing Lender may reasonably request, which such information shall include (a) the Permitted Currency in which such Letter of Credit shall be denominated and (b) whether such Letter of Credit is to be a Fronted Letter of Credit or a Several Letter of Credit (and, in the case of Several Letters of Credit, in the event a Lender advises the L/C Agent that such Lender is a Participating Lender, such Participating Lender’s Commitment Percentage of such Several Letter of Credit will be issued by the L/C Agent as the Several Issuing Lender in reliance on such Participating Lender’s obligation to purchase participations in such amount pursuant to Section 3.1(a)(iii)).",
+        "new_text": "The Company may from time to time request that an Issuing Lender issue a Letter of Credit by delivering to the applicable Issuing Lender (with a copy to the Administrative Agent at the Administrative Agent’s Office) a Letter of Credit Application therefor, completed to the satisfaction of the applicable Issuing Lender, and such other certificates, documents and other papers and information as the applicable Issuing Lender may reasonably request, which such information shall include (a) in the case of a request for an initial issuance of a Letter of Credit, (i) the Permitted Currency in which such Letter of Credit shall be denominated, (ii) whether such Letter of Credit is to be a Fronted Letter of Credit or a Several Letter of Credit (and, in the case of Several Letters of Credit, in the event a Lender advises the L/C Agent that such Lender is a Participating Lender, such Participating Lender’s Commitment Percentage of such Several Letter of Credit will be issued by the L/C Agent as the Several Issuing Lender in reliance on such Participating Lender’s obligation to purchase participations in such amount pursuant to Section 3.1(a)(iii)), (iii) the proposed issuance date of the requested Letter of Credit (which shall be a Business Day), (iv) the amount thereof, (v) the expiry date thereof, (vi) the name and address of the beneficiary thereof, (vii) the documents to be presented by such beneficiary in case of any drawing thereunder, (viii) the full text of any certificate to be presented by such beneficiary in case of any drawing thereunder, and (ix) the purpose and nature of the requested Letter of Credit; and (b) in the case of a request for an amendment of any outstanding Letter of Credit, (i) the Letter of Credit to be amended, (ii) the proposed date of amendment thereof (which shall be a Business Day) and (iii) the nature of the proposed amendment."
+      },
+      {
+        "op_type": "REPLACE_NODE",
+        "target_path": "3.3/b",
+        "source_quote": "(f) Section 3.3(b) of the Credit Agreement is hereby amended by deleting such section in its entirety and replacing it with the following:",
+        "new_text": "(b) Issuance Fee. In addition to the foregoing commission, each Borrower shall pay (or shall cause to be paid) to the Administrative Agent, for the account of the applicable Issuing Lender an issuance fee equal to (a) in the case of Fronted Letters of Credit, the Dollar Amount of the undrawn face amount of each Fronted Letter of Credit issued for such Borrower’s account at the rate of 0.20% per annum and (b) in the case of Several Letters of Credit, the Dollar Amount of the portion of each such Several Letter of Credit issued for such Borrower’s account provided by the L/C Agent acting as Several Issuing Lender for the relevant Participating Lenders pursuant to Section 3.1(b) at the rate of 0.20% per annum (as if the portion of such Several Letter of Credit provided by the L/C Agent for such Participating Lenders were a Fronted Letter of Credit). Such issuance fees shall be payable quarterly in arrears on the last Business Day of each calendar quarter commencing with the first such date to occur after the issuance of such Letter of Credit, on the Maturity Date and thereafter on demand of the Administrative Agent.",
+        "new_headings": [
+          "Issuance Fee"
+        ]
+      },
+      {
+        "op_type": "INSERT_AFTER",
+        "target_path": "3.9",
+        "source_quote": "(g) Article III of the Credit Agreement is hereby amended by adding the following new Section 3.10 immediately after the end of Section 3.9 thereof:",
+        "new_text": "SECTION 3.10 Reporting of Letter of Credit Information and L/C Commitment. At any time that there is an Issuing Lender that is not also the financial institution acting as Administrative Agent, then (a) on the last Business Day of each calendar month, (b) on each date that a Letter of Credit is amended, terminated or otherwise expires, (c) on each date that a Letter of Credit is issued or the expiry date of a Letter of Credit is extended, and (d) upon the request of the Administrative Agent, each Issuing Lender (or, in the case of clauses (b), (c) or (d) of this Section, the applicable Issuing Lender) shall deliver to the Administrative Agent a report setting forth in form and detail reasonably satisfactory to the Administrative Agent information (including, without limitation, any reimbursement, cash collateral, or termination in respect of Letters of Credit issued by such Issuing Lender) with respect to each Letter of Credit issued by such Issuing Lender that is outstanding hereunder. In addition, each Issuing Lender shall provide notice to the Administrative Agent of its L/C Fronting Commitment, or any change thereto, promptly upon it becoming an Issuing Lender or making any change to its L/C Commitment. No failure on the part of any Issuing Lender to provide such information pursuant to this Section 3.10 shall limit the obligations of the Borrower or any Revolving Credit Lender hereunder with respect to its reimbursement and participation obligations hereunder.",
+        "new_headings": [
+          "Reporting of Letter of Credit Information and L/C Commitment"
+        ]
+      },
+      {
+        "op_type": "REPLACE_TEXT",
+        "target_path": "13.1/a",
+        "source_quote": "(h) Section 13.1(a) of the Credit Agreement is hereby amended by deleting the reference to “Amy Engel” therein and replacing it with “Philippe Matsumoto.”",
+        "old_text": "Amy Engel",
+        "new_text": "Philippe Matsumoto"
+      }
+    ]
+  },
+  "not_covered": {
+    "1": [
+      {
+        "instruction": "(e)",
+        "why": "Schedules are outside the section tree"
+      },
+      {
+        "instruction": "(f)",
+        "why": "Applies only if the company later asks for an increase"
+      }
+    ],
+    "2": [
+      {
+        "instruction": "(b)",
+        "why": "Schedules are outside the section tree"
+      },
+      {
+        "instruction": "(c)",
+        "why": "The cover page is outside the section tree"
+      }
+    ],
+    "3": [
+      {
+        "instruction": "(b)",
+        "why": "Schedules are outside the section tree"
+      },
+      {
+        "instruction": "(i)",
+        "why": "Exhibits are outside the section tree"
+      },
+      {
+        "instruction": "(j)",
+        "why": "The cover page is outside the section tree"
+      }
+    ]
+  }
+}

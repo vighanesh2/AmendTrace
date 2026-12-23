@@ -25,6 +25,7 @@ class Node:
     text: str
     spans: tuple[tuple[int, int], ...]  # source positions, split where a page break was
     children: tuple["Node", ...] = ()
+    changed_by: tuple[str, ...] = ()  # operations that created or edited this node, in order
 
     def walk(self) -> Iterator["Node"]:
         yield self
@@ -75,6 +76,51 @@ def parse_agreement(source: str) -> Tree:
     return _Builder().build(read_blocks(source))
 
 
+def definition_path(section_path: str, term: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", term.lower().replace("’", "")).strip("-")
+    return f"{section_path}/def:{slug}"
+
+
+def parse_fragment(text: str, headings: tuple[str, ...], parent_path: str) -> Node:
+    """Parse one section, definition or clause written as plain text.
+
+    Each line is a paragraph, and each leading tab indents it one level. Plain text has no
+    underlining, so the caller lists the headings. Raises ValueError if the text is not
+    exactly one well-numbered node.
+    """
+    return _Builder().build_fragment(_fragment_blocks(text, headings), parent_path)
+
+
+def _fragment_blocks(text: str, headings: tuple[str, ...]) -> list[Block]:
+    blocks = []
+    unused = list(headings)
+    for line in text.split("\n"):
+        content = " ".join(line.split())
+        if not content:
+            continue
+        marker = SECTION.match(content) or CLAUSE.match(content)
+        start = marker.end() if marker else 0
+        end = start
+        if unused and content.startswith(f"{unused[0]}.", start):
+            end = start + len(unused.pop(0))
+        blocks.append(
+            Block(
+                text=content,
+                offsets=(0,) * len(content),
+                underlined=tuple(start <= index < end for index in range(len(content))),
+                margin=36.0 * (len(line) - len(line.lstrip("\t"))),
+                indent=36.0,
+                is_table=False,
+                after_page_break=False,
+            )
+        )
+    if unused:
+        raise ValueError(f"Heading not found in the text: {unused[0]!r}")
+    if not blocks:
+        raise ValueError("The text is empty")
+    return blocks
+
+
 class _Builder:
     def __init__(self) -> None:
         self.roots: list[_Draft] = []
@@ -92,6 +138,35 @@ class _Builder:
         self._add_plain("back", blocks[end:])
         self._check_paths()
         return Tree(tuple(root.freeze() for root in self.roots), tuple(self.warnings))
+
+    def build_fragment(self, blocks: list[Block], parent_path: str) -> Node:
+        parent = _Draft("section", "", parent_path)
+        self.open = [parent]
+        self.current = parent
+        first, rest = blocks[0], blocks[1:]
+        if match := SECTION.match(first.text):
+            self.open = []
+            self._add_section(first, match)
+        elif match := DEFINITION.match(first.text):
+            self.in_definitions = True
+            self._add_definition(first, match)
+        elif match := CLAUSE.match(first.text):
+            # A fragment can start anywhere in a list, so accept every reading of its label.
+            clause = _Draft("clause", match[1], f"{parent_path}/{match[1]}")
+            clause.readings = readings(match[1])
+            self._fill(clause, first, match.end())
+            self._attach(clause)
+        else:
+            raise ValueError("The text does not start with a section, definition or clause")
+        for block in rest:
+            self._add(block)
+        tops = self.roots or parent.children
+        if len(tops) != 1:
+            raise ValueError("The text holds more than one section, definition or clause")
+        if self.warnings:
+            raise ValueError(self.warnings[0])
+        self._check_paths()
+        return tops[0].freeze()
 
     def _add_plain(self, name: str, blocks: list[Block]) -> None:
         if not blocks:
@@ -152,8 +227,8 @@ class _Builder:
     def _add_definition(self, block: Block, match: re.Match[str]) -> None:
         while self.open[-1].kind != "section":
             self.open.pop()
-        slug = re.sub(r"[^a-z0-9]+", "-", match[1].lower().replace("’", "")).strip("-")
-        definition = _Draft("definition", match[1], f"{self.open[-1].path}/def:{slug}")
+        path = definition_path(self.open[-1].path, match[1])
+        definition = _Draft("definition", match[1], path)
         definition.text = block.text
         definition.margin = block.margin
         definition.spans.append(block.span)
