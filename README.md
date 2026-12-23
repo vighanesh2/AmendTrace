@@ -4,7 +4,7 @@
 
 AmendTrace applies a chain of legal amendments to an original agreement and shows the current text of any section, with the exact amendment behind every change. It is an API plus a Word add-in, built on public SEC filings.
 
-> **Status: early build.** Steps 1 and 2 are done: the collector downloads a real agreement and its amendments, and the parser turns the agreement into a section tree. Next is the apply engine. See [Build order](#build-order).
+> **Status: early build.** Steps 1-3 are done: collecting filings, parsing the agreement, and applying amendments. The operations are still written by hand; next is the grammar that reads them from the amendments. See [Build order](#build-order).
 
 ## The problem
 
@@ -54,9 +54,9 @@ flowchart TD
 | **Apply engine** | `apply(tree, operations) -> tree, applied, failed`. Copies only changed nodes, so old versions stay readable. |
 | **API and add-in** | Serves section text by date, with its change history and any uncertainty flag. |
 
-**Operations:** `REPLACE_TEXT`, `REPLACE_NODE`, `INSERT_AFTER`, `DELETE_NODE`, `ADD_DEFINITION`
+**Operations:** `REPLACE_TEXT`, `INSERT_TEXT`, `REPLACE_NODE`, `INSERT_AFTER`, `ADD_DEFINITION`, `DELETE_NODE`
 
-**Review reasons:** `TARGET_MISSING`, `TEXT_NOT_FOUND`, `TEXT_NOT_UNIQUE`, `QUOTE_MISMATCH`, `UNSUPPORTED`
+**Review reasons:** `TARGET_MISSING`, `TEXT_NOT_FOUND`, `TEXT_NOT_UNIQUE`, `ALREADY_EXISTS`, `INVALID_TEXT`, `QUOTE_MISMATCH`, `UNSUPPORTED`
 
 If any operation in an amendment is unresolved, the sections it may touch are marked `uncertain`.
 
@@ -79,7 +79,7 @@ If any operation in an amendment is unresolved, the sections it may touch are ma
 | | First version | Full version |
 |---|---|---|
 | Documents | One agreement, three amendments | Any registered agreement |
-| Operations | All except delete | All five |
+| Operations | All except delete | All six |
 | Interface | Plain React page | Word add-in and review screen |
 | Evaluation | Small hand-labeled set, scored by one command | Larger set, enforced in CI |
 
@@ -113,6 +113,8 @@ uv run amendtrace files 1364742 ACCESSION       # documents in one filing
 uv run amendtrace fetch ../chains/blackrock.json   # download the chain
 uv run amendtrace tree ../chains/blackrock.json    # print the section tree
 uv run amendtrace tree ../chains/blackrock.json 1.1/def:maturity-date    # one section
+uv run amendtrace history ../chains/blackrock.json 1.1/def:maturity-date # how it changed
+uv run amendtrace check ../chains/blackrock.json   # compare with the parties' own copy
 ```
 
 If the repo is on an exFAT drive, keep the virtual environment on your main disk:
@@ -187,6 +189,32 @@ The tests compare the tree with the raw HTML using separate code. They check tha
 
 **Known limits:** headings must look like `SECTION 2.1` in capitals, which fits this agreement but not every one. Clauses written inside a sentence, such as "(a) March 10, 2016, (b) the date of...", stay as text and don't get their own node.
 
+## Does the engine get it right?
+
+The 22 hand-written operations in `eval/blackrock/operations.json` cover every change that Amendments 1-3 make to the terms. After applying them, the result is compared with the parties' own marked copy, one section or definition at a time:
+
+| After | Sections and definitions that differ |
+|---|---|
+| Original | 17 |
+| Amendment No. 1 | 13 |
+| Amendment No. 2 | 13 |
+| Amendment No. 3 | **2** |
+
+The two that remain were checked by hand:
+
+- **Rate table:** the amendment prints `≥ AA-`; the marked copy prints `> AA-`.
+- **Section 13.1:** the amendment deletes only a person's name. The marked copy also drops their job title and leaves a blank line.
+
+This tests the engine, not the reading of amendments: a person chose each operation. Schedules, exhibits, the cover page and one conditional increase aren't covered, and are listed in the same file.
+
+**A real drafting mistake.** Amendment No. 1 changes the definition of "Commitments", but the agreement defines only "Commitment". The engine reports `TARGET_MISSING` instead of guessing. The hand-written operation uses the target a reviewer would choose.
+
+**Choices in the engine**
+
+- Amounts match as whole numbers, so `$50,000,000` is never found inside `$50,000,000,000`.
+- "Each place it appears" stops for review if the words also occur inside longer ones, such as "Lender" in "Lenders".
+- Deleting a clause doesn't relabel the ones after it. Renumbering isn't supported yet.
+
 ## Build order
 
 Don't start a step until the one before it passes its check.
@@ -195,8 +223,8 @@ Don't start a step until the one before it passes its check.
   *Done when:* a second run downloads nothing new.
 - [x] **2. Parse the tree.** Write a command that prints the section tree.
   *Done when:* 20 hand-picked sections match the source.
-- [ ] **3. Build the apply engine.** Write operations by hand in JSON and apply them.
-  *Done when:* the output matches a version you edited yourself.
+- [x] **3. Build the apply engine.** Write operations by hand in JSON and apply them.
+  *Done when:* the output matches the marked copy the parties filed, apart from differences explained by hand.
 - [ ] **4. Add the grammar.** Cover replace, insert and delete phrases.
   *Done when:* a command prints accepted operations and lists every sentence it couldn't parse.
 - [ ] **5. Add the LLM fallback and validator.** Send only unparsed sentences.
@@ -228,7 +256,7 @@ Don't start a step until the one before it passes its check.
 | `build` | `agreement_id`, `build_no`, `created_at` | One full replay of the amendment chain; `(agreement_id, build_no)` unique |
 | `source_document` | `agreement_id`, `kind`, `sequence_no`, `effective_date`, `sec_url`, `sha256`, `raw_path` | `(agreement_id, sequence_no)` and `(agreement_id, sha256)` unique |
 | `section_node_version` | `build_id`, `node_id`, `node_path`, `parent_node_id`, `heading`, `body`, `valid_from`, `valid_to`, `created_by_op_id` | `valid_to` null means current; within a build, only changed nodes get new rows; index on `(build_id, node_path, valid_from)` |
-| `amend_operation` | `source_document_id`, `ordinal`, `op_type`, `target_path`, `old_text`, `new_text`, `match_mode`, `source_quote`, `source_start`, `source_end`, `extractor`, `status` | `(source_document_id, ordinal)` unique; `match_mode` is `one` or `all`; status is accepted, review or rejected |
+| `amend_operation` | `source_document_id`, `ordinal`, `op_type`, `target_path`, `old_text`, `new_text`, `new_headings`, `match_mode`, `source_quote`, `source_start`, `source_end`, `extractor`, `status` | `(source_document_id, ordinal)` unique; `match_mode` is `one` or `all`; status is accepted, review or rejected |
 | `review_item` | `operation_id`, `reason_code`, `created_at` | Open until it has a decision |
 | `review_decision` | `review_item_id`, `action`, `corrected_operation`, `reviewer`, `decided_at` | Insert-only; `review_item_id` unique, so a second reviewer gets a `409` |
 | `job` | `agreement_id`, `status`, `error`, `created_at`, `finished_at` | Ingestion progress |

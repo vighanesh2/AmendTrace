@@ -7,12 +7,15 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from .collector.chain import fetch_chain, load_chain
+from .collector.chain import Document, fetch_chain, load_chain
 from .collector.client import CollectorError, SecClient
 from .collector.filings import list_files, list_filings
 from .collector.store import FileStore
+from .engine.apply import apply
+from .engine.operations import load_operations
+from .evaluation.marked_copy import compare, text_before_changes
 from .parser.blocks import decode, line_number
-from .parser.tree import Node, parse_agreement
+from .parser.tree import Node, Tree, parse_agreement
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -36,11 +39,22 @@ def main() -> int:
     tree.add_argument("chain", type=Path)
     tree.add_argument("path", nargs="?", help="show one section in full, for example 2.2/b")
 
+    history = commands.add_parser("history", help="show how one section changed over time")
+    history.add_argument("chain", type=Path)
+    history.add_argument("path", help="for example 1.1/def:maturity-date")
+
+    check = commands.add_parser("check", help="compare our result with the filed reference copy")
+    check.add_argument("chain", type=Path)
+
     args = parser.parse_args()
     load_dotenv(REPO_ROOT / ".env")
     try:
         if args.command == "tree":
             return print_tree(args.chain, args.path)
+        if args.command == "history":
+            return print_history(args.chain, args.path)
+        if args.command == "check":
+            return print_check(args.chain)
         client = SecClient(os.environ.get("SEC_USER_AGENT", ""))
         if args.command == "fetch":
             results = fetch_chain(load_chain(args.chain), client, FileStore(REPO_ROOT / "data"))
@@ -61,13 +75,61 @@ def main() -> int:
     return 0
 
 
-def print_tree(chain_path: Path, path: str | None) -> int:
-    original = load_chain(chain_path).documents[0]
+def read_document(document: Document) -> str:
     store = FileStore(REPO_ROOT / "data")
-    sha256 = store.find(original.url)
+    sha256 = store.find(document.url)
     if sha256 is None:
         raise CollectorError("Not downloaded yet. Run the fetch command first.")
-    source = decode(store.path_for(sha256).read_bytes())
+    return decode(store.path_for(sha256).read_bytes())
+
+
+def build_versions(chain_path: Path) -> list[Tree]:
+    """Version 0 is the original. Version 1 adds amendment 1, and so on."""
+    chain = load_chain(chain_path)
+    operations = load_operations(REPO_ROOT / "eval" / chain_path.stem / "operations.json")
+    versions = [parse_agreement(read_document(chain.documents[0]))]
+    for document in chain.documents[1:]:
+        assert document.sequence_no is not None
+        result = apply(versions[-1], operations.get(document.sequence_no, ()))
+        for failure in result.failed:
+            operation = failure.operation
+            print(f"review: {operation.op_id} {failure.reason}: {failure.detail}", file=sys.stderr)
+        versions.append(result.tree)
+    return versions
+
+
+def print_history(chain_path: Path, path: str) -> int:
+    chain = load_chain(chain_path)
+    previous: str | None = None
+    found = False
+    for document, tree in zip(chain.documents, build_versions(chain_path), strict=True):
+        node = tree.find(path)
+        text = "\n".join(part.text for part in node.walk() if part.text) if node else None
+        if text != previous:
+            name = f"Amendment {document.sequence_no}" if document.sequence_no else "Original"
+            print(f"{document.effective_date}  {name}\n{text or '(not in the agreement)'}\n")
+        previous = text
+        found = found or node is not None
+    if not found:
+        raise CollectorError(f"No section at {path}")
+    return 0
+
+
+def print_check(chain_path: Path) -> int:
+    reference = load_chain(chain_path).reference
+    if reference is None:
+        raise CollectorError("This chain has no reference copy")
+    expected = text_before_changes(read_document(reference))
+    for number, tree in enumerate(build_versions(chain_path)):
+        differences = compare(tree, expected)
+        print(f"after amendment {number}: {len(differences)} sections or definitions differ")
+    for difference in differences:
+        print(f"\n{difference.path}\n  ours:   {difference.ours}\n  theirs: {difference.theirs}")
+    return 0
+
+
+def print_tree(chain_path: Path, path: str | None) -> int:
+    source = read_document(load_chain(chain_path).documents[0])
     tree = parse_agreement(source)
 
     if path is not None:
