@@ -26,6 +26,7 @@ class Reason(StrEnum):
     TEXT_NOT_FOUND = "TEXT_NOT_FOUND"
     TEXT_NOT_UNIQUE = "TEXT_NOT_UNIQUE"
     ALREADY_EXISTS = "ALREADY_EXISTS"
+    UNSUPPORTED = "UNSUPPORTED"  # the instruction can't be read with certainty
     INVALID_TEXT = "INVALID_TEXT"  # new_text can't become the node the operation asks for
 
 

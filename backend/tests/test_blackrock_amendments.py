@@ -9,11 +9,14 @@ import pytest
 from amendtrace.engine.apply import apply
 from amendtrace.engine.operations import Reason, load_operations
 from amendtrace.evaluation.marked_copy import compare, text_before_changes
+from amendtrace.evaluation.score import score
+from amendtrace.extractor.resolve import apply_amendment
 from amendtrace.parser.blocks import decode
 from amendtrace.parser.tree import parse_agreement
 
 FIXTURES = Path(__file__).parent / "fixtures"
-OPERATIONS = Path(__file__).parents[2] / "eval" / "blackrock" / "operations.json"
+EVAL = Path(__file__).parents[2] / "eval"
+OPERATIONS = EVAL / "blackrock" / "operations.json"
 MATURITY = "1.1/def:maturity-date"
 
 
@@ -66,3 +69,25 @@ def test_wrong_name_in_amendment_1_goes_to_review(versions, operations):
 
 def test_untouched_sections_are_shared_between_versions(versions):
     assert versions[3].find("9.1") is versions[0].find("9.1")
+
+
+def test_amendments_are_read_without_help(versions):
+    tree = versions[0]
+    reasons = []
+    for number in (1, 2, 3):
+        path = EVAL / "documents" / f"blackrock-{number}.htm.gz"
+        result = apply_amendment(decode(gzip.decompress(path.read_bytes())), tree, number)
+        tree = result.tree
+        reasons += [item.reason for item in result.review]
+
+    # Only the "Commitments" mistake separates this from the operations a person wrote.
+    assert [item.path for item in compare(tree, versions[3])] == ["1.1/def:commitment"]
+    assert reasons.count(Reason.TARGET_MISSING) == 1
+    assert set(reasons) == {Reason.TARGET_MISSING, Reason.UNSUPPORTED}
+
+
+def test_practice_documents_have_no_wrong_edits():
+    result = score(EVAL / "cases" / "dev.json", EVAL / "documents")
+    assert result.wrong == ()
+    assert result.overlooked == ()
+    assert result.recall >= 0.93

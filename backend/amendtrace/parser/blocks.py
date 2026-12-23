@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from html import unescape
 from html.parser import HTMLParser
 
+# Law firms print a document number such as "HOU:3319233.12" at the foot of each page.
+DOCUMENT_NUMBER = re.compile(r"(?=\S*\d{5})[A-Z\d][\w:#./\\-]*")
 BLOCK_TAGS = {"div", "p", "table", "tr", "td", "th", "li", "ul", "ol", "center", "body"} | {
     f"h{level}" for level in range(1, 7)
 }
@@ -182,10 +184,10 @@ class _Reader(HTMLParser):
         self._page_break = False
 
     def _mark_page_break(self) -> None:
-        # The page number is the last thing printed before a page break.
-        if not self._page_break and self.blocks and PAGE_NUMBER.fullmatch(self.blocks[-1].text):
-            number = self.blocks.pop()
-            self._page_break = number.after_page_break
+        # The page number and document number are the last things printed before a page break.
+        for footer in (DOCUMENT_NUMBER, PAGE_NUMBER):
+            if not self._page_break and self.blocks and footer.fullmatch(self.blocks[-1].text):
+                self._page_break = self.blocks.pop().after_page_break
         self._page_break = True
 
 

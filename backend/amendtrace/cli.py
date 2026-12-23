@@ -14,6 +14,8 @@ from .collector.store import FileStore
 from .engine.apply import apply
 from .engine.operations import load_operations
 from .evaluation.marked_copy import compare, text_before_changes
+from .evaluation.score import score
+from .extractor.resolve import apply_amendment
 from .parser.blocks import decode, line_number
 from .parser.tree import Node, Tree, parse_agreement
 
@@ -45,6 +47,13 @@ def main() -> int:
 
     check = commands.add_parser("check", help="compare our result with the filed reference copy")
     check.add_argument("chain", type=Path)
+    check.add_argument("--hand", action="store_true", help="use the hand-written operations")
+
+    extract = commands.add_parser("extract", help="read the amendments and list every edit")
+    extract.add_argument("chain", type=Path)
+
+    grade = commands.add_parser("score", help="score the extractor against hand-made labels")
+    grade.add_argument("split", choices=("dev", "test"))
 
     args = parser.parse_args()
     load_dotenv(REPO_ROOT / ".env")
@@ -54,7 +63,11 @@ def main() -> int:
         if args.command == "history":
             return print_history(args.chain, args.path)
         if args.command == "check":
-            return print_check(args.chain)
+            return print_check(args.chain, args.hand)
+        if args.command == "extract":
+            return print_extraction(args.chain)
+        if args.command == "score":
+            return print_score(args.split)
         client = SecClient(os.environ.get("SEC_USER_AGENT", ""))
         if args.command == "fetch":
             results = fetch_chain(load_chain(args.chain), client, FileStore(REPO_ROOT / "data"))
@@ -84,7 +97,19 @@ def read_document(document: Document) -> str:
 
 
 def build_versions(chain_path: Path) -> list[Tree]:
-    """Version 0 is the original. Version 1 adds amendment 1, and so on."""
+    """Read and apply each amendment. Version 0 is the original."""
+    chain = load_chain(chain_path)
+    versions = [parse_agreement(read_document(chain.documents[0]))]
+    for number, document in enumerate(chain.documents[1:], start=1):
+        result = apply_amendment(read_document(document), versions[-1], number)
+        for item in result.review:
+            print(f"review: amendment {number} {item.reason}: {item.detail}", file=sys.stderr)
+        versions.append(result.tree)
+    return versions
+
+
+def build_versions_by_hand(chain_path: Path) -> list[Tree]:
+    """The same, from operations a person wrote. This tests the engine on its own."""
     chain = load_chain(chain_path)
     operations = load_operations(REPO_ROOT / "eval" / chain_path.stem / "operations.json")
     versions = [parse_agreement(read_document(chain.documents[0]))]
@@ -115,12 +140,45 @@ def print_history(chain_path: Path, path: str) -> int:
     return 0
 
 
-def print_check(chain_path: Path) -> int:
+def print_extraction(chain_path: Path) -> int:
+    chain = load_chain(chain_path)
+    tree = parse_agreement(read_document(chain.documents[0]))
+    for number, document in enumerate(chain.documents[1:], start=1):
+        result = apply_amendment(read_document(document), tree, number)
+        tree = result.tree
+        print(f"Amendment {number}: {len(result.accepted)} edits, {len(result.review)} to review")
+        for operation in result.accepted:
+            print(f"  {operation.op_id:<6} {operation.op_type:<15} {operation.target_path}")
+        for item in result.review:
+            print(f"  review {item.reason}: {item.detail}\n         {item.instruction[:110]}")
+    return 0
+
+
+def print_score(split: str) -> int:
+    result = score(REPO_ROOT / "eval" / "cases" / f"{split}.json", REPO_ROOT / "eval" / "documents")
+    print(f"precision  {result.precision:.0%}  ({result.correct} of {result.accepted} accepted)")
+    print(f"recall     {result.recall:.0%}  ({result.correct} of {result.expected} labelled)")
+    print(f"refused    {len(result.refused)} instructions, sent to review")
+    print(f"overlooked {len(result.overlooked)} instructions, not even sent to review")
+    if split == "test":
+        print("Details are hidden so the rules can't be fitted to the test documents.")
+        return 0
+    for document, instruction in result.overlooked:
+        print(f"overlooked  {document}  {instruction[:100]}")
+    for document, key in result.wrong:
+        print(f"wrong   {document}  {' '.join(key[:3])}")
+    for document, key in result.missed:
+        print(f"missed  {document}  {' '.join(key[:3])}")
+    return 0
+
+
+def print_check(chain_path: Path, by_hand: bool) -> int:
     reference = load_chain(chain_path).reference
     if reference is None:
         raise CollectorError("This chain has no reference copy")
     expected = text_before_changes(read_document(reference))
-    for number, tree in enumerate(build_versions(chain_path)):
+    build = build_versions_by_hand if by_hand else build_versions
+    for number, tree in enumerate(build(chain_path)):
         differences = compare(tree, expected)
         print(f"after amendment {number}: {len(differences)} sections or definitions differ")
     for difference in differences:

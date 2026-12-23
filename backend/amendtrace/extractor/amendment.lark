@@ -1,0 +1,104 @@
+// How amendments phrase their edits. Before parsing, quoted text becomes Q0, Q1 ..., filler
+// such as "the", "hereby" and "in its entirety" is dropped, and "in appropriate alphabetical
+// order" becomes $ORDER. A sentence must match from start to end, or it is refused.
+
+start: sentence "."?
+
+?sentence: target _BE _AMENDED ("by" | "to") actions                     -> amend
+         | target _BE _DELETED swap_tail?                               -> passive
+         | target _BE _REPLACED _WITH content                           -> passive_replace
+         | target _BE _RESTATED "to read"? "as follows" COLON            -> passive_restate
+         | actions                                                      -> item
+
+actions: action (_AND action)*
+
+?action: _DELETE (object | pronoun) place? swap_tail                                -> swap
+       | _REPLACE object place? _WITH content                           -> swap
+       | _DELETE (object | pronoun) place?                                          -> delete
+       | _INSERT new_definitions                                        -> add_definitions
+       | _INSERT new_node                                               -> add_node
+       | _INSERT (content | _FOLLOWING _SENTENCE) position COLON?        -> insert
+       | _AMEND target ("by" | "to") action                             -> retarget
+       | _AMEND "and"? "restating" object "to read"? "as follows" COLON  -> restate
+
+swap_tail: _AND _REPLACE _PRONOUN? _WITH content
+         | _AND _INSERT content _IN_PLACE COLON?
+         | _AND _INSERT _IN_PLACE content
+         | _AND _FOLLOWING _BE "substituted therefor" COLON
+
+content: _FOLLOWING COLON? | QUOTE
+
+object: _WORDS? QUOTE EACH?                -> words
+      | _FOLLOWING _DEFINITIONS            -> listed_definitions
+      | "period" _AT _END_OF _place        -> period
+      | target                            -> whole
+
+// "it" and "such section" stand for the place already named. They can't be the object of
+// "replacing", because "deleting X and replacing it with Y" is one edit and not two.
+pronoun: _PRONOUN                         -> same
+_place: target | pronoun
+
+place: "in" _place
+
+new_definitions: _FOLLOWING _DEFINITIONS ("of" quotes)? ORDER? COLON?
+
+new_node: _FOLLOWING _NODE LABELS? ("immediately"? "after" _END_OF? _place)? COLON?
+        | _FOLLOWING _NODE LABELS? _AT _END_OF _place COLON?   -> new_node_at_end
+
+position: "immediately"? "after" _END_OF? _place         -> after_target
+        | "immediately"? "after" _WORDS? QUOTE place?    -> after_words
+        | "immediately"? "before" _WORDS? QUOTE place?   -> before_words
+        | _AT _END_OF _place                             -> at_end
+
+target: (part _OF)* base
+      | (part _OF)+ pronoun
+      | part (_OF part)*                                 -> implied_target
+
+?base: _SECTION NUMBER                                        -> section
+     | _DEFINITION quotes (_OF _SECTION NUMBER)?              -> definition
+     | "article"i ROMAN                                       -> article
+
+?part: ORDINAL PIECE     -> ordinal_part
+     | "table"           -> table_part
+     | _CLAUSE NESTED    -> clause_part
+
+quotes: QUOTE (_AND? QUOTE)*
+
+QUOTE: /Q\d+/
+EACH: /in each (place|instance) (where )?(it|such \w+) appears|each (place|time) it appears/i
+ORDER: "$ORDER"
+ORDINAL: /first|second|third|fourth|fifth|last|final/i
+PIECE: /sentence|proviso|paragraph/i
+NUMBER: /\d+\.\d+(\s*\(\w+\))*/
+NESTED: /(\(\w+\)\s*)+/
+LABELS: /\d+\.\d+|\(\w+\)((, and|,| and) *\(\w+\))*/
+ROMAN: /[IVXLC]+\b/
+COLON: ":"
+
+_BE: /(is|are|shall be)\b/i
+_AMENDED: /(further )?amended\b/i
+_DELETED: /deleted\b/i
+_REPLACED: /(deleted and )?replaced\b/i
+_RESTATED: /amended and restated\b/i
+_DELETE: /(deleting|striking|removing|delete)\b/i
+_REPLACE: /(replacing|substituting)\b/i
+_INSERT: /(adding|inserting)\b/i
+_AMEND: /(amending|revising)\b/i
+_WITH: /(with|by)\b/i
+_AND: /, and\b|and\b|,/i
+_OF: /(of|to|in|from)\b/i
+_AT: /(to|at)\b/i
+_FOLLOWING: /following\b/i
+_SENTENCE: /(new )?(sentence|language|words|text|proviso)s?\b/i
+_DEFINITIONS: /(new )?(defined terms?|definitions?)\b/i
+_NODE: /(new )?(sections?|sub-?sections?|(sub)?clauses?|paragraphs?)\b/i
+_SECTION: /sections?\b/i
+_CLAUSE: /((sub)?clause|sub-?section|paragraph)\b/i
+_DEFINITION: /(defined terms?|definitions?)( of)?\b/i
+_END_OF: /end of\b/i
+_IN_PLACE: /(in (its|their) place|in lieu)\b/i
+_PRONOUN: /((such|said) (section|definition|phrase|parenthetical|proviso|sentence|clause|article|word|reference|amount|term)s?|it|them)\b/i
+_WORDS: /(references? to|phrase|words?|parenthetical|amount|figure|percentage|date|text|number|ratio|term)( (phrase|words?))?\b/i
+
+%import common.WS
+%ignore WS

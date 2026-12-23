@@ -4,7 +4,7 @@
 
 AmendTrace applies a chain of legal amendments to an original agreement and shows the current text of any section, with the exact amendment behind every change. It is an API plus a Word add-in, built on public SEC filings.
 
-> **Status: early build.** Steps 1-3 are done: collecting filings, parsing the agreement, and applying amendments. The operations are still written by hand; next is the grammar that reads them from the amendments. See [Build order](#build-order).
+> **Status: early build.** Steps 1-4 are done: AmendTrace downloads a real agreement, reads its amendments and applies them. The grammar is careful but narrow; next is the LLM fallback for wording it doesn't know. See [Build order](#build-order).
 
 ## The problem
 
@@ -114,7 +114,10 @@ uv run amendtrace fetch ../chains/blackrock.json   # download the chain
 uv run amendtrace tree ../chains/blackrock.json    # print the section tree
 uv run amendtrace tree ../chains/blackrock.json 1.1/def:maturity-date    # one section
 uv run amendtrace history ../chains/blackrock.json 1.1/def:maturity-date # how it changed
+uv run amendtrace extract ../chains/blackrock.json # edits read from the amendments, and what needs review
 uv run amendtrace check ../chains/blackrock.json   # compare with the parties' own copy
+uv run amendtrace score dev                        # accuracy on the practice documents
+uv run amendtrace score test                       # accuracy on unseen documents, totals only
 ```
 
 If the repo is on an exFAT drive, keep the virtual environment on your main disk:
@@ -205,7 +208,7 @@ The two that remain were checked by hand:
 - **Rate table:** the amendment prints `≥ AA-`; the marked copy prints `> AA-`.
 - **Section 13.1:** the amendment deletes only a person's name. The marked copy also drops their job title and leaves a blank line.
 
-This tests the engine, not the reading of amendments: a person chose each operation. Schedules, exhibits, the cover page and one conditional increase aren't covered, and are listed in the same file.
+This tests the engine, not the reading of amendments: a person chose each operation (`check --hand`). Schedules, exhibits, the cover page and one conditional increase aren't covered, and are listed in the same file.
 
 **A real drafting mistake.** Amendment No. 1 changes the definition of "Commitments", but the agreement defines only "Commitment". The engine reports `TARGET_MISSING` instead of guessing. The hand-written operation uses the target a reviewer would choose.
 
@@ -214,6 +217,33 @@ This tests the engine, not the reading of amendments: a person chose each operat
 - Amounts match as whole numbers, so `$50,000,000` is never found inside `$50,000,000,000`.
 - "Each place it appears" stops for review if the words also occur inside longer ones, such as "Lender" in "Lenders".
 - Deleting a clause doesn't relabel the ones after it. Renumbering isn't supported yet.
+
+## Can it read amendments?
+
+Run on the three BlackRock amendments with no help, the grammar finds **21 of the 22** edits. The missing one is the "Commitments" mistake above, which it sends to review. The result differs from the parties' copy in 3 places instead of 2.
+
+Those amendments were used to write the rules, so that number flatters it. The fair test is seven other amendments, two from later years of the BlackRock deal and five from other companies, labelled separately and kept out of sight while the rules were written:
+
+| Grammar only | Practice (6 documents) | **Unseen (7 documents)** |
+|---|---|---|
+| Precision: correct / accepted | 75 of 75 | **10 of 10** |
+| Recall: correct / labelled | 75 of 80 (94%) | **10 of 66 (15%)** |
+| Overlooked: not applied and not sent to review | 0 | 3 of 45 instructions |
+
+What this shows:
+
+- **It made no wrong edits**, though 10 accepted edits is too few to promise that.
+- **It doesn't generalise.** Lawyers phrase the same edit in many ways, and the rules cover the ones they were written from. That is the case for the LLM fallback in step 5.
+- **Overlooked instructions are the most serious gap**, because nobody is told about them.
+
+The labels were made by an AI agent that hadn't seen the grammar, following `eval/LABELLING.md`. They still need checking by a person. The totals were first scored with the rules frozen. A later safety fix, prompted by a practice document, sent more unclear instructions to review and left the unseen precision and recall unchanged.
+
+**How it reads an instruction**
+
+1. Split the amendment into instructions and the quoted wording that follows each.
+2. Parse the instruction with a Lark grammar. The whole sentence must match, or it's refused.
+3. Find places like "the first sentence" or "clause (i)" in the agreement itself.
+4. Apply every edit in the instruction, or none of them.
 
 ## Build order
 
@@ -225,7 +255,7 @@ Don't start a step until the one before it passes its check.
   *Done when:* 20 hand-picked sections match the source.
 - [x] **3. Build the apply engine.** Write operations by hand in JSON and apply them.
   *Done when:* the output matches the marked copy the parties filed, apart from differences explained by hand.
-- [ ] **4. Add the grammar.** Cover replace, insert and delete phrases.
+- [x] **4. Add the grammar.** Cover replace, insert and delete phrases.
   *Done when:* a command prints accepted operations and lists every sentence it couldn't parse.
 - [ ] **5. Add the LLM fallback and validator.** Send only unparsed sentences.
   *Done when:* a fake quote is rejected with `QUOTE_MISMATCH`.
@@ -320,13 +350,12 @@ Example section response (illustrative):
 
 ## Results
 
-To be filled in from real runs on the unseen test split.
+On the unseen documents. The LLM columns will be filled in from real runs in step 5.
 
 | Metric | Grammar only | LLM only | Both |
 |---|---|---|---|
-| Precision (correct accepted / all accepted) | - | - | - |
-| Recall (correct accepted / all labeled) | - | - | - |
-| Review rate | - | - | - |
+| Precision (correct accepted / all accepted) | 100% (10 of 10) | - | - |
+| Recall (correct accepted / all labelled) | 15% (10 of 66) | - | - |
 
 Also track review rate by reason code, LLM cost and time per amendment, and p95 section lookup time (measured with Locust).
 
