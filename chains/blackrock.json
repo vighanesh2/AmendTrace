@@ -1,0 +1,26 @@
+{
+  "name": "BlackRock Five-Year Revolving Credit Agreement",
+  "cik": "1364742",
+  "original": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1364742/000134100411000685/ex10-1.htm",
+    "effective_date": "2011-03-10"
+  },
+  "amendments": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1364742/000134100412000549/ex10-1.htm",
+      "effective_date": "2012-03-30"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1364742/000134100413000388/exh10-1.htm",
+      "effective_date": "2013-03-28"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1364742/000119312514122016/d701678dex101.htm",
+      "effective_date": "2014-03-28"
+    }
+  ],
+  "reference": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1364742/000134100415000267/ex10-1.htm",
+    "effective_date": "2015-04-02"
+  }
+}
