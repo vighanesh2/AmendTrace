@@ -4,7 +4,7 @@
 
 AmendTrace applies a chain of legal amendments to an original agreement and shows the current text of any section, with the exact amendment behind every change. It is an API plus a Word add-in, built on public SEC filings.
 
-> **Status: early build.** Step 1 is done: the collector downloads a real agreement, three amendments and a reference copy. Next is the section tree parser. See [Build order](#build-order).
+> **Status: early build.** Steps 1 and 2 are done: the collector downloads a real agreement and its amendments, and the parser turns the agreement into a section tree. Next is the apply engine. See [Build order](#build-order).
 
 ## The problem
 
@@ -65,7 +65,7 @@ If any operation in an amendment is unresolved, the sections it may touch are ma
 | Tool | Why |
 |---|---|
 | Python 3.12, FastAPI | Strong text tools; one language for parsing, engine and API |
-| lxml, Beautiful Soup | Read messy SEC HTML while keeping paragraph boundaries |
+| Python's built-in `HTMLParser` | Gives the exact source position of every character, which lxml and Beautiful Soup don't |
 | Lark | Predictable, testable grammar for common amendment phrases |
 | LLM API with JSON schema output | Handles phrasing the grammar misses; sits behind one interface so tests can replay saved responses |
 | PostgreSQL 16 | Documents, operations, versions and full-text search in one place |
@@ -111,6 +111,8 @@ uv run pytest
 uv run amendtrace filings 1364742 --form 8-K    # a company's filings, by CIK
 uv run amendtrace files 1364742 ACCESSION       # documents in one filing
 uv run amendtrace fetch ../chains/blackrock.json   # download the chain
+uv run amendtrace tree ../chains/blackrock.json    # print the section tree
+uv run amendtrace tree ../chains/blackrock.json 1.1/def:maturity-date    # one section
 ```
 
 If the repo is on an exFAT drive, keep the virtual environment on your main disk:
@@ -174,13 +176,24 @@ AmendTrace/
 - Some changes replace whole tables or schedules, or edit the cover page. Those go to review until they're supported.
 - Dates are the "dated as of" dates. Each amendment takes effect once its closing conditions are met, which could be later.
 
+## How the parser decides
+
+- **Clause level:** numbering first, then indentation. After `(h)`, an `(i)` at the same margin is a letter; further in, it's roman numeral one.
+- **Page breaks:** a sentence cut off by a page is joined back together. If it's unclear, the parser makes a choice and prints a warning.
+- **Text after a list:** a flush-left closing sentence belongs to the parent, not to the last item.
+- **Out-of-order labels:** kept as plain text and reported, never forced into the tree.
+
+The tests compare the tree with the raw HTML using separate code. They check that all 114 sections in the contents page are found, that only page numbers are left out, and that 20 hand-picked places are correct.
+
+**Known limits:** headings must look like `SECTION 2.1` in capitals, which fits this agreement but not every one. Clauses written inside a sentence, such as "(a) March 10, 2016, (b) the date of...", stay as text and don't get their own node.
+
 ## Build order
 
 Don't start a step until the one before it passes its check.
 
 - [x] **1. Collect one chain.** Download one agreement and at least three amendments.
   *Done when:* a second run downloads nothing new.
-- [ ] **2. Parse the tree.** Write a command that prints the section tree.
+- [x] **2. Parse the tree.** Write a command that prints the section tree.
   *Done when:* 20 hand-picked sections match the source.
 - [ ] **3. Build the apply engine.** Write operations by hand in JSON and apply them.
   *Done when:* the output matches a version you edited yourself.
